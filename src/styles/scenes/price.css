@@ -1,0 +1,12 @@
+/* 9장 · 무엇의 값인가 */
+.scene-price .amount { font-size: 108px; font-weight: 800; color: var(--y); line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.scene-price .sub { font-size: 18px; color: var(--mute); }
+.scene-price .sbar { display: flex; gap: 2px; }
+.scene-price .sbar i { display: block; height: 100%; transform-origin: 0 50%; }
+.scene-price .sbar i.y { background: var(--y); border-radius: 6px 0 0 6px; }
+.scene-price .sbar i.grey { background: #6a6a73; border-radius: 0 6px 6px 0; }
+.scene-price .stext { font-size: 18px; }
+.scene-price .mult { font-size: 17px; color: var(--mute); }
+.scene-price .gets { font-size: 17px; color: var(--mute); }
+.scene-price .gcard { display: flex; align-items: center; padding: 0 22px; font-size: 21px; font-weight: 800; }
+.scene-price .last { font-size: 22px; font-weight: 800; color: var(--y); }

@@ -1,0 +1,211 @@
+/* 장 순서·문구·발표자 노트·목표 시간. 소유: planner. 형식은 workspace/brief.md 6.1 참고.
+   숫자·날짜는 여기 직접 쓰지 말고 '{{fact-id}}'로 content/facts.js를 참조한다.
+   scene = src/scenes/에 등록된 장면 id. 1장(title)은 콜드 오픈(7초)으로 열린다(수정 금지).
+   act: 0 오프닝 · 1~4 막 · 5 결론 (상단 막 표시줄). 문구 안의 <b class="y"> 등 짧은 HTML은 강조용이다.
+   seconds 합계 905 (목표 900±30). */
+window.DECK = {
+  title: 'Hugging Face · 중립성의 역설',
+  slides: [
+    {
+      id: 'title', scene: 'title', chapter: 0, seconds: 30,            /* 콜드 오픈 7초 + 인사 */
+      heading: 'Hugging Face',
+      body: {
+        emoji: '🤗',
+        subtitle: '모든 것을 끌어당기는 별 — 오픈소스 AI의 중심',
+        footer: 'Digital & Platform Business · [발표자] · [날짜]'
+      },
+      notes: ''
+    },
+
+    { id: 'thesis', scene: 'thesis', act: 0, seconds: 50,
+      kicker: '결론부터', heading: '중립성의 역설',
+      body: {
+        lines: [
+          'NVIDIA가 {{deal-usd-ko}}에 산 것은 <b class="y">HF의 중립</b>',
+          '그런데 사는 순간, <b>그 중립이 사라질 수 있다</b>'
+        ],
+        acts: [
+          ['1막', '중립으로 이겼다', '누구 편도 아니어서 모두가 모였다'],
+          ['2막', '중립은 돈이 되지 않았다', '가치는 만들고, 수익은 남이 가져갔다'],
+          ['3막', '그 중립이 NVIDIA에게 가장 비쌌다', 'CUDA를 떠나는 시장에서 남은 마지막 길목'],
+          ['4막', '대가는 중립 그 자체', '약속은 문서에, 유인은 구조에']
+        ],
+        star: 'Hugging Face'
+      },
+      notes: '결론을 먼저 말합니다. 오늘의 모든 장은 이 한 문장을 설명하는 과정입니다.' },
+
+    { id: 'hub', scene: 'hub', act: 1, seconds: 65,
+      kicker: '1막 · 중립으로 이겼다', heading: '경쟁사들이 한곳에 모델을 올리는 이유', lens: '양면시장',
+      body: {
+        supply: { title: '공급 · 모델 제작자', lines: ['Meta · Qwen · DeepSeek', 'Google · NVIDIA · Mistral', '연구자 · 개인'], note: '서로 경쟁하는 회사들' },
+        demand: { title: '수요 · 개발자 · 기업', lines: ['내려받아 파인튜닝', '서비스에 배포', '사내 모델 관리'], note: '어떤 칩 · 클라우드든' },
+        stats: [['{{hub-models}}', '공개 모델'], ['{{hub-users}}', '개발자 · 연구자'], ['{{hub-orgs}}', '사용 기업']],
+        legend: [['y', '모델'], ['o', '데이터셋'], ['bl', 'Spaces']]
+      },
+      takeaway: '누구 편도 아니기 때문에, 경쟁자들의 모델이 한곳에 모인다 — 중립이 곧 플랫폼의 원천', takeawayY: 748,
+      source: 'NVIDIA 인수 발표 (2026.9) 기준 수치',
+      notes: '' },
+
+    { id: 'shareholders', scene: 'shareholders', act: 1, seconds: 55,
+      kicker: '1막 · 중립으로 이겼다', heading: '경쟁사들이 함께 산 지분',
+      body: {
+        planets: ['NVIDIA', 'AMD', 'Google', 'Amazon', 'Intel', 'Qualcomm', 'IBM', 'Salesforce'],
+        info: ['{{series-d-date}} 시리즈 D', '{{series-d-amount}} · 기업가치 {{series-d-valuation}}', '칩 · 클라우드 경쟁사가 나란히 소수 주주'],
+        quote: '{{quote-switzerland}}', by: '— 클레망 들랑그 CEO, 시리즈 D 당시'
+      },
+      source: 'Axios · Fortune · Futurum Group (시리즈 D 투자자 구성)',
+      notes: '지분 구조 자체가 중립의 증명. NVIDIA는 여럿 중 하나였다. 12장에서 이 그림이 다시 나온다.' },
+
+    { id: 'revenue', scene: 'revenue', act: 2, seconds: 70,
+      kicker: '2막 · 중립의 비용 · Q1', heading: '중립 중개자는 돈을 벌지 못한다', lens: '지불자 vs 피보조자',
+      body: {
+        chartTitle: 'HF 위에서 누가 돈을 버나 · 연 매출 <span class="m">(추정)</span>',
+        bars: [['Fireworks AI', 'rev-fireworks', 'grey'], ['Together AI', 'rev-together', 'grey'], ['Hugging Face', 'rev-hf', 'y']],
+        model: [
+          ['무료', '모델 · 데이터 호스팅, 라이브러리', 'm'],
+          ['구독', 'PRO · Team · Enterprise', ''],
+          ['컴퓨팅', 'Endpoints · Spaces GPU 시간 과금', ''],
+          ['중개 {{ip-fee}}', 'Inference Providers — 파트너 정가 그대로', 'o']
+        ],
+        perUser: '사용자 1인당 연 매출 {{rev-per-user}} (추정)',
+        flow: { from: '사용자 결제', hf: 'HF', keep: 'HF에 남는 몫 {{ip-hf-share}}', partner: '파트너 몫' }
+      },
+      takeaway: '중립이라서 수수료를 매길 수 없고, 수수료가 없으니 가치는 만들어도 포획하지 못한다', takeawayY: 748,
+      source: '매출: 회사 발표 · 보도 · Sacra 등 추정(비감사) · 요금: HF 공개 요금(2026) · HF Docs 「Inference Providers」',
+      notes: '' },
+
+    { id: 'longtail', scene: 'longtail', act: 2, seconds: 65,
+      kicker: '2막 · 중립의 비용 · Q2', heading: '광장의 주인은 소수의 대형 모델',
+      body: {
+        caption: '흰 점 = 거의 쓰이지 않는 모델 · <span class="y">금빛</span> = 수요가 몰리는 소수',
+        big1: ['{{hub-lowdl-share}}', '모델 절반은 다운로드 {{hub-lowdl-n}} 미만'],
+        big2: ['{{hub-top-share}}', '상위 {{hub-top-pct}} 모델이 차지하는 다운로드 비중'],
+        more: '인기 모델 다수는 미국 · 중국 대형 조직이 개발 — 파생 모델도 그 위에서 만들어진다'
+      },
+      takeaway: 'HF는 광장을 빌려줄 뿐, 수요를 끌어오는 건 대형 모델사 — 협상력은 HF에 없다', takeawayY: 730,
+      source: 'Hugging Face, State of Open Source on Hugging Face: Spring 2026 · Longpre et al., Economies of Open Intelligence',
+      notes: '' },
+
+    { id: 'refusal', scene: 'refusal', act: 2, seconds: 50,
+      kicker: '2막 · 중립의 비용', heading: '그래도 중립을 지키려 한 거절',
+      body: {
+        when: '{{nv-offer-year}} · NVIDIA의 제안', amount: '{{nv-offer-amount}}', terms: '기업가치 {{nv-offer-valuation}} 조건 투자',
+        stamp: '✕ 거절', why: '최대 주주가 생기면 중립이 흔들린다 — 창업자들의 판단',
+        star: 'Hugging Face', planet: 'NVIDIA'
+      },
+      takeaway: '돈이 부족해도 거리를 지켰다 — 이 시점까지 중립은 HF가 가장 아끼는 자산이었다', takeawayY: 740,
+      source: 'Fortune (2026.9) · Galaxy Research',
+      notes: '' },
+
+    { id: 'positioning', scene: 'positioning', act: 3, seconds: 70,
+      kicker: '3막 · 중립의 가격', heading: '왜 NVIDIA에게 HF가 가장 비쌌나', lens: '멀티호밍',
+      body: {
+        axes: { left: '폐쇄형', right: '오픈', top: '▲ 특정 하드웨어 종속', bottom: '▼ 멀티칩 · 자체 칩 · 칩 중립' },
+        pills: { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', nvidia: 'NVIDIA', meta: 'Meta · Mistral', hf: 'Hugging Face' },
+        arrow: '인수', tag: '가설 · 우리 조 포지셔닝',
+        cards: [
+          ['bl', '① 큰 고객이 CUDA를 떠난다', '앤스로픽: TPU · Trainium · GPU 병행, AMD MI450 {{amd-anthropic-gw}} 계약 ({{amd-anthropic-date}}) · OpenAI–AMD 계약 ({{openai-amd-date}})'],
+          ['o', '② 직접 만든 클라우드는 막혔다', 'DGX Cloud {{dgx-cloud-year}}년 축소 — GPU를 사 주는 클라우드 고객과 충돌'],
+          ['y', '③ 남은 빈칸 = 오픈 + 칩 중립', '개발자가 모델을 고르는 첫 화면. NVIDIA가 아니어서 모두가 오는 곳']
+        ]
+      },
+      source: 'Anthropic 발표(Constellation Research) · eWeek (2026.7) · OpenAI · AMD 발표 (2025.10) · Futurum Group',
+      notes: '' },
+
+    { id: 'price', scene: 'price', act: 3, seconds: 70,
+      kicker: '3막 · 중립의 가격', heading: '{{deal-usd-ko}}는 무엇의 값인가',
+      body: {
+        amount: '{{deal-usd}}', sub: '{{deal-krw}} · {{deal-date}} 확정 계약 · {{deal-close}} 종결 예정',
+        split: [['deal-payout', 'y'], ['deal-retention', 'grey']],
+        splitText: '주주 지급 {{deal-payout}} + 직원 리텐션 최대 {{deal-retention}}',
+        multiple: '추정 매출의 {{deal-rev-multiple}} (추정)',
+        gets: 'NVIDIA가 손에 넣는 것', cards: ['모델 유통 채널', '개발자 접점', '수요 데이터', '표준 라이브러리'],
+        last: "모두 'HF가 중립이라서' 모인 것",
+        star: 'Hugging Face', planet: 'NVIDIA'
+      },
+      source: 'NVIDIA SEC Form 8-K (2026.9.2) · 매출 배수는 Sacra 등 추정치 기반 · 환율 1,400원/달러 가정',
+      notes: '' },
+
+    { id: 'why', scene: 'why', act: 3, seconds: 65,
+      kicker: '3막 · 중립의 가격 · Q3', heading: 'HF는 왜 받아들였나',
+      body: {
+        cards: [
+          ['엑시트', 'fact', '{{series-d-valuation}} → {{deal-usd}}', '{{series-d-year}} 기업가치의 {{exit-multiple}}'],
+          ['컴퓨트', 'hyp', '무료 광장의 운영비', '모델 · 데모를 무료로 호스팅하는 비용을 세계 최대 GPU 공급자가 떠안는다'],
+          ['체력', 'hyp', '규모 · 자원 · 가시성', '2막의 수익화 한계를 혼자 넘기 어려웠다']
+        ],
+        tags: { fact: '사실', hyp: '가설' },
+        star: 'Hugging Face', planet: 'NVIDIA'
+      },
+      takeaway: '중립을 지키는 비용이, 중립을 파는 가격보다 커졌다', takeawayY: 715,
+      source: 'Futurum Group · Fortune (2026.9) · 우리 조 해석(가설)',
+      notes: '' },
+
+    { id: 'tidal', scene: 'tidal', act: 4, seconds: 70,
+      kicker: '4막 · 중립의 대가', heading: '약속은 문서에, 유인은 구조에', lens: '플랫폼 흡수',
+      body: {
+        promise: { title: '약속 — NVIDIA (8-K · 블로그)', lines: ['플랫폼 개방 유지', '멀티클라우드 · 멀티가속기 지원', 'NVIDIA 컴퓨트 필수 아님'] },
+        question: { title: '질문 — 미 법무부 ({{doj-date}}, 로이터 보도)', lines: ['AI 유통의 핵심 허브를 장악해 경쟁사에 피해를 줄 수 있나?'], note: 'EU 심사 가능성도 거론' },
+        line1: '약속에는 기간 · 감독 장치 · 위반 시 제재가 공개되지 않았다',
+        line2: '소유주가 칩 회사인 한, 기본값(default)은 어느 쪽으로 기울까'
+      },
+      source: 'NVIDIA SEC Form 8-K · NVIDIA Blog (2026.9) · Reuters 보도 인용(The Decoder, 2026.10) · MLex (2026.9)',
+      notes: '' },
+
+    { id: 'branches', scene: 'branches', act: 4, seconds: 70,
+      kicker: '4막 · 중립의 대가', heading: '중립이 깨지는 네 갈래', titleTag: '가설',
+      body: {
+        signal: '신호',
+        rows: [
+          ['경쟁 칩사의 이탈', 'AMD · 구글 · 인텔이 경쟁사 자회사의 라이브러리를 계속 최적화할까', '{{series-d-year}}년엔 이들 모두가 HF 주주였다'],
+          ['기본값의 기울기', 'transformers 기본 경로, 추천 배포 옵션, 리더보드 정렬', '공식 지원은 유지돼도 기본값은 소유주 쪽으로 기울 수 있다'],
+          ['모델 공급자의 이탈', '대형 모델사가 다른 유통 채널을 찾을 가능성', '2막: HF의 수요는 소수 대형 모델에 의존'],
+          ['커뮤니티 포크', '코드는 포크할 수 있지만 호스팅 · 트래픽은 옮기기 어렵다', "'지금 다 받아두자'는 개발자 반응 (보도)"]
+        ]
+      },
+      source: 'Futurum Group (시리즈 D) · Reuters 보도 · VentureBeat (2026.9, 보도) · 우리 조 분석',
+      notes: '' },
+
+    { id: 'precedents', scene: 'precedents', act: 4, seconds: 65,
+      kicker: '4막 · 중립의 대가', heading: '소유주를 따라간 오픈 플랫폼들',
+      body: {
+        head: ['선례', '인수', '당시 약속 · 구조', '이후'],
+        rows: [
+          ['Microsoft → GitHub', '{{gh-year}} · {{gh-price}}', '개발자 우선 · 독립 운영', '약 {{gh-indep}} 독립 운영 → {{gh-ceo-year}} CEO 사임, MS 조직으로 편입'],
+          ['Google → Android', '{{android-year}} · 비공개', 'AOSP 오픈소스', '{{android-branch-year}} 개발을 내부 브랜치로 — 소스는 릴리스 후 공개'],
+          ['Oracle → MySQL', '{{mysql-year}} (Sun 인수)', 'GPL 오픈소스', '창업자가 MariaDB로 포크 — 커뮤니티가 출구를 만들었다'],
+          ['NVIDIA → Hugging Face', '{{deal-year}} · {{deal-usd}}', '개방 유지 · 칩 중립', '?']
+        ]
+      },
+      takeaway: '라이선스는 열려 있어도, 개발 주도권과 조직 독립성은 결국 소유주를 따라갔다', takeawayY: 720,
+      source: 'Microsoft (2018.6) · GitHub Blog (2025.8) · Android Authority (2025.3) · Oracle (2010.1) · Widenius, MySQL–MariaDB',
+      notes: '' },
+
+    { id: 'conditions', scene: 'conditions', act: 5, seconds: 70,
+      kicker: '결론 · 제언', heading: 'HF가 중립을 지키는 세 가지 조건',
+      body: {
+        cards: [
+          ['01 · 독립성', '독립 거버넌스', '외부 인사가 참여하는 중립성 감독 기구'],
+          ['02 · 투명성', '기본값 정책 공개', '추천 · 기본값 · 리더보드 기준과 변경 이력 공개'],
+          ['03 · 멀티벤더', '칩사 공동 기술 위원회', 'AMD · 구글 · AWS가 로드맵에 참여']
+        ],
+        answers: '<b class="y">Q1</b> 중립은 수익이 되지 않았다 · <b class="y">Q2</b> 공급 집중은 인수로 풀리지 않는다 · <b class="y">Q3</b> HF는 이제 NVIDIA 생태계의 방어선',
+        last: '중립을 지키는 것은 NVIDIA의 약속이 아니라, HF가 만드는 구조다'
+      },
+      notes: '' },
+
+    { id: 'discussion', scene: 'discussion', act: 5, seconds: 40,
+      kicker: 'DISCUSSION', heading: '함께 생각해 볼 질문',
+      body: {
+        questions: [
+          ['Q1', "중립은 '약속'으로 지켜지나, '구조'로만 지켜지나?",
+            ['약속과 평판 — GitHub는 {{gh-indep}}간 독립 운영됐다', '구조뿐 — MySQL은 결국 포크로 갈라졌다']],
+          ['Q2', '우리가 AMD · 구글이라면 HF에 계속 모델을 올릴까?',
+            ['계속 — 개발자가 있는 곳을 떠날 수 없다', '축소 — 경쟁사 자회사의 최적화에 투자하지 않는다']]
+        ],
+        thanks: 'Q &amp; A · 감사합니다 🤗'
+      },
+      source: 'NVIDIA SEC Form 8-K (2026.9.2) · NVIDIA Blog · Fortune · Futurum Group · Axios · eWeek · Constellation Research · The Decoder(Reuters) · MLex · Hugging Face Docs · HF State of Open Source · Sacra',
+      notes: '' }
+  ]
+};

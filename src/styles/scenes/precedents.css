@@ -1,0 +1,12 @@
+/* 13장 · 선례 표 */
+.scene-precedents .ptable { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: rgba(22,22,28,.75); }
+.scene-precedents .prow { display: grid; grid-template-columns: 320px 250px 300px 1fr; min-height: 104px; border-top: 1px solid var(--line); }
+.scene-precedents .prow > div { display: flex; align-items: center; padding: 0 22px; border-left: 1px solid var(--line); font-size: 18px; }
+.scene-precedents .prow > div:first-child { border-left: 0; }
+.scene-precedents .prow.head { min-height: 46px; border-top: 0; background: rgba(255,210,30,.05); }
+.scene-precedents .prow.head > div { color: var(--y); font-size: 15px; font-weight: 800; letter-spacing: .06em; }
+.scene-precedents .prow .c0 { font-size: 21px; font-weight: 800; }
+.scene-precedents .prow .c3 { color: #d6d6dc; }
+.scene-precedents .prow.hf { background: rgba(255,210,30,.06); }
+.scene-precedents .prow.hf > div { color: var(--y); }
+.scene-precedents .qm { font-size: 58px; font-weight: 900; line-height: 1; color: var(--y); }

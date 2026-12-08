@@ -1,0 +1,7 @@
+/* 2장 · 결론부터 */
+.scene-thesis .big { font-size: 30px; font-weight: 500; letter-spacing: -.01em; }
+.scene-thesis .big b { font-weight: 800; }
+.scene-thesis .actrow { display: grid; grid-template-columns: 72px 1fr; column-gap: 8px; align-items: baseline; }
+.scene-thesis .actrow .a { grid-row: span 2; color: var(--y); font-size: 22px; font-weight: 800; }
+.scene-thesis .actrow .t { font-size: 24px; font-weight: 800; }
+.scene-thesis .actrow .d { font-size: 18px; color: var(--mute); }

@@ -1,0 +1,15 @@
+/* 8장 · 포지셔닝 맵 */
+.scene-positioning .axis { font-size: 14px; font-weight: 700; color: var(--mute); white-space: nowrap; }
+.scene-positioning .axis.r { transform: translateX(-100%); }
+.scene-positioning .axis.t, .scene-positioning .axis.b { transform: translateX(-50%); }
+.scene-positioning .pill { border: 1.5px solid; border-radius: 999px; padding: 4px 16px; font-size: 17px; font-weight: 700; white-space: nowrap; background: rgba(22,22,28,.9); }
+.scene-positioning .pill.bl { border-color: var(--b); color: var(--b); }
+.scene-positioning .pill.gr { border-color: var(--g); color: var(--g); }
+.scene-positioning .pill.wh { border-color: #ddd; color: #eee; }
+.scene-positioning .pill.hf { border: 3px solid var(--y); color: var(--y); font-weight: 800; }
+.scene-positioning .pcard { border-left-width: 4px; padding: 18px 24px; }
+.scene-positioning .pcard h3 { margin: 0 0 8px; font-size: 21px; }
+.scene-positioning .pcard p { margin: 0; font-size: 18px; color: #d6d6dc; }
+.scene-positioning .c-bl { border-left-color: var(--b); } .scene-positioning .c-bl h3 { color: var(--b); }
+.scene-positioning .c-o { border-left-color: var(--o); } .scene-positioning .c-o h3 { color: var(--o); }
+.scene-positioning .c-y { border-left-color: var(--y); } .scene-positioning .c-y h3 { color: var(--y); }

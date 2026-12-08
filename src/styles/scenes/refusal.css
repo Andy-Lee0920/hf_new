@@ -1,0 +1,8 @@
+/* 7장 · 거절 */
+.scene-refusal .when { font-size: 20px; color: var(--mute); }
+.scene-refusal .amount { font-size: 124px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.scene-refusal .strike { position: relative; display: inline-block; }
+.scene-refusal .strike .bar { position: absolute; left: -6px; right: -6px; top: 52%; height: 9px; background: var(--o); border-radius: 4px; transform-origin: 0 50%; }
+.scene-refusal .terms { font-size: 24px; }
+.scene-refusal .stamp { font-size: 58px; font-weight: 900; color: var(--o); border: 4px solid var(--o); border-radius: 12px; padding: 0 22px; line-height: 1.3; transform-origin: 50% 50%; }
+.scene-refusal .why { font-size: 20px; color: var(--mute); }

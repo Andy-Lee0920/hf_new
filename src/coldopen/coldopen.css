@@ -1,0 +1,5 @@
+/* COLD OPEN — two 1600×900 canvas layers, scaled to their mount (--co-k = mount width / 1600).
+   .co-front: over the deck, until the ignition. .co-sky: inside slide 1, under its title. */
+.co-layer { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform: scale(var(--co-k, 1)); transform-origin: 0 0; pointer-events: none; overflow: hidden; }
+.co-layer[hidden] { display: none; }
+.co-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

@@ -1,0 +1,7 @@
+/* 4장 · 시리즈 D */
+.scene-shareholders .info { text-align: right; font-size: 19px; line-height: 1.55; }
+.scene-shareholders .info b { font-size: 22px; }
+.scene-shareholders .info .m { font-size: 17px; }
+.scene-shareholders .quote { text-align: center; }
+.scene-shareholders .quote .q { font-size: 38px; font-weight: 800; font-style: italic; color: var(--y); }
+.scene-shareholders .quote .by { margin-top: 4px; font-size: 17px; color: var(--mute); }

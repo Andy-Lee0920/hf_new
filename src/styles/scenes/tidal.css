@@ -1,0 +1,9 @@
+/* 11장 · 약속과 유인 */
+.scene-tidal .tcard h3 { margin: 0 0 10px; font-size: 18px; }
+.scene-tidal .tcard p { margin: 3px 0; font-size: 19px; }
+.scene-tidal .tcard .note { margin-top: 8px; font-size: 16px; color: var(--mute); }
+.scene-tidal .c-g h3 { color: var(--g); } .scene-tidal .c-g { border-color: rgba(118,185,0,.55); }
+.scene-tidal .c-o h3 { color: var(--o); } .scene-tidal .c-o { border-color: rgba(255,157,0,.55); }
+.scene-tidal .l1, .scene-tidal .l2 { text-align: center; }
+.scene-tidal .l1 { font-size: 24px; font-weight: 800; }
+.scene-tidal .l2 { font-size: 20px; color: #c9c9d0; }

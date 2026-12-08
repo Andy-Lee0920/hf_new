@@ -1,0 +1,12 @@
+/* 15장 · 토론 */
+.scene-discussion .qh { display: flex; gap: 14px; align-items: baseline; font-size: 26px; font-weight: 800; }
+.scene-discussion .qh b { color: var(--y); }
+.scene-discussion .opt { display: flex; gap: 12px; align-items: baseline; margin-top: 8px; padding: 4px 12px; border-radius: 8px; font-size: 19px; color: var(--mute); cursor: pointer; }
+.scene-discussion .opt:hover { background: rgba(255,255,255,.05); }
+.scene-discussion .opt b { color: #d6d6dc; }
+.scene-discussion .opt em { margin-left: auto; font-style: normal; font-weight: 800; color: #d6d6dc; font-variant-numeric: tabular-nums; }
+.scene-discussion .vote { display: flex; gap: 16px; align-items: center; margin: 12px 12px 0; }
+.scene-discussion .vbar { width: 560px; height: 10px; border-radius: 5px; background: #4a4a52; overflow: hidden; }
+.scene-discussion .vbar i { display: block; width: 50%; height: 100%; background: var(--y); }
+.scene-discussion .vcount { font-size: 15px; color: var(--mute); }
+.scene-discussion .thanks { font-size: 46px; font-weight: 800; }

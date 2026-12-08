@@ -1,0 +1,13 @@
+/* 5장 · 누가 돈을 버나 */
+.scene-revenue .ctitle { font-size: 20px; font-weight: 800; }
+.scene-revenue .blabel { font-size: 19px; line-height: 40px; font-weight: 600; }
+.scene-revenue .bar { transform-origin: 0 50%; border-radius: 0 6px 6px 0; }
+.scene-revenue .bar.grey { background: #5a5a63; }
+.scene-revenue .bar.y { background: var(--y); box-shadow: 0 0 18px rgba(255,210,30,.35); }
+.scene-revenue .bval { font-size: 22px; font-weight: 800; line-height: 38px; white-space: nowrap; }
+.scene-revenue .model { padding: 10px 22px; }
+.scene-revenue .mrow { display: grid; grid-template-columns: 120px 1fr; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 19px; }
+.scene-revenue .mrow:last-child { border-bottom: 0; }
+.scene-revenue .mrow b { font-size: 19px; }
+.scene-revenue .mrow.hl { margin: 8px -12px 2px; padding: 0 12px; border: 1.5px solid var(--o); border-radius: 10px; background: rgba(255,157,0,.07); }
+.scene-revenue .peruser { font-size: 22px; font-weight: 800; color: var(--y); }

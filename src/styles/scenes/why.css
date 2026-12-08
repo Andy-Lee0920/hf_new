@@ -1,0 +1,5 @@
+/* 10장 · 왜 받아들였나 */
+.scene-why .wcard .tag { position: absolute; right: 20px; top: 18px; }
+.scene-why .wcard .lab { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; }
+.scene-why .wcard .tt { margin-top: 4px; font-size: 25px; font-weight: 800; }
+.scene-why .wcard .d { margin-top: 4px; font-size: 18px; color: var(--mute); line-height: 1.4; }

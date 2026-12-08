@@ -1,0 +1,7 @@
+/* 14장 · 세 가지 조건 */
+.scene-conditions .ccard { border: 1.5px solid var(--y); }
+.scene-conditions .ccard .n { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; }
+.scene-conditions .ccard .t { margin-top: 8px; font-size: 25px; font-weight: 800; }
+.scene-conditions .ccard .d { margin-top: 6px; font-size: 18px; color: var(--mute); }
+.scene-conditions .ans { text-align: center; font-size: 19px; color: #d6d6dc; }
+.scene-conditions .lastline { text-align: center; font-size: 27px; font-weight: 800; }

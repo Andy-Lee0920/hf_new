@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- 발표 덱 진입점. 소유: developer.
+     실행: 프로젝트 루트에서  python -m http.server 8000  →  http://localhost:8000/
+     조작: → / Space / PageDown / Enter / 클릭  다음 단계(재생 중이면 그 단계의 끝으로) · 마지막 단계 뒤면 다음 장
+           ← / PageUp  이전 단계 · 첫 단계 전이면 이전 장(끝 상태) | R 현재 장 다시 | G 전체 보기 | N 발표자 노트 | Home / End | F 전체 화면
+     개발: #s=N (1부터) · #s=N&p=K(K단계까지) · #s=N&t=end · #s=1&t=5.9 · &a=<초>(배경 시계 고정)
+     <script>는 이 순서로 로드한다(ES module 금지): 라이브러리 → 콜드 오픈 → core → content → scenes → 시작 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hugging Face · 중립성의 역설</title>
+<link rel="stylesheet" href="src/core/stage.css">
+<link rel="stylesheet" href="src/styles/base.css">
+<link rel="stylesheet" href="src/coldopen/coldopen.css">
+<link rel="stylesheet" href="src/styles/scenes/title.css">
+<link rel="stylesheet" href="src/styles/scenes/thesis.css">
+<link rel="stylesheet" href="src/styles/scenes/hub.css">
+<link rel="stylesheet" href="src/styles/scenes/shareholders.css">
+<link rel="stylesheet" href="src/styles/scenes/revenue.css">
+<link rel="stylesheet" href="src/styles/scenes/longtail.css">
+<link rel="stylesheet" href="src/styles/scenes/refusal.css">
+<link rel="stylesheet" href="src/styles/scenes/positioning.css">
+<link rel="stylesheet" href="src/styles/scenes/price.css">
+<link rel="stylesheet" href="src/styles/scenes/why.css">
+<link rel="stylesheet" href="src/styles/scenes/tidal.css">
+<link rel="stylesheet" href="src/styles/scenes/branches.css">
+<link rel="stylesheet" href="src/styles/scenes/precedents.css">
+<link rel="stylesheet" href="src/styles/scenes/conditions.css">
+<link rel="stylesheet" href="src/styles/scenes/discussion.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="src/coldopen/particles.js"></script>
+<script src="src/coldopen/coldopen.js"></script>
+<script src="src/core/util.js"></script>
+<script src="src/core/stage.js"></script>
+<script src="src/core/kit.js"></script>
+<script src="src/fx/cosmos.js"></script>
+<script src="content/facts.js"></script>
+<script src="content/deck.js"></script>
+<script src="src/scenes/s01-title.js"></script>
+<script src="src/scenes/s02-thesis.js"></script>
+<script src="src/scenes/s03-hub.js"></script>
+<script src="src/scenes/s04-shareholders.js"></script>
+<script src="src/scenes/s05-revenue.js"></script>
+<script src="src/scenes/s06-longtail.js"></script>
+<script src="src/scenes/s07-refusal.js"></script>
+<script src="src/scenes/s08-positioning.js"></script>
+<script src="src/scenes/s09-price.js"></script>
+<script src="src/scenes/s10-why.js"></script>
+<script src="src/scenes/s11-tidal.js"></script>
+<script src="src/scenes/s12-branches.js"></script>
+<script src="src/scenes/s13-precedents.js"></script>
+<script src="src/scenes/s14-conditions.js"></script>
+<script src="src/scenes/s15-discussion.js"></script>
+<script src="src/core/deck.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

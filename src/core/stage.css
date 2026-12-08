@@ -1,0 +1,7 @@
+/* Engine layout only (stage, slides, cursor). Look & feel tokens live in src/styles/ (designer). */
+html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+body.idle { cursor: none; }
+#stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; overflow: hidden; background: #050507; }
+.slide { position: absolute; inset: 0; overflow: hidden; }
+.slide[hidden] { display: none; }
+.slide .missing, .boot-error { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #888; font: 20px/1.6 system-ui, sans-serif; }

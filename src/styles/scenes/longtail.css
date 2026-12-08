@@ -1,0 +1,5 @@
+/* 6장 · 롱테일 */
+.scene-longtail .cap { font-size: 16px; color: var(--mute); }
+.scene-longtail .bignum { font-size: 84px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.scene-longtail .bigdesc { font-size: 20px; }
+.scene-longtail .more { font-size: 19px; color: #d6d6dc; }
