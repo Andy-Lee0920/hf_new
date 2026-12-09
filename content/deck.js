@@ -190,9 +190,10 @@ window.DECK = {
           ['03 · 멀티벤더', '칩사 공동 기술 위원회', 'AMD · 구글 · AWS가 로드맵에 참여']
         ],
         answers: '<b class="y">Q1</b> 중립은 수익이 되지 않았다 · <b class="y">Q2</b> 공급 집중은 인수로 풀리지 않는다 · <b class="y">Q3</b> HF는 이제 NVIDIA 생태계의 방어선',
-        last: '중립을 지키는 것은 NVIDIA의 약속이 아니라, HF가 만드는 구조다'
+        last: '중립을 지키는 것은 NVIDIA의 약속이 아니라, HF가 만드는 구조다',
+        orbiters: ['NVIDIA', 'AMD', 'Google', 'Amazon', 'Intel', 'Qualcomm', 'IBM', 'Salesforce']   /* 4장의 궤도를 다시 부른다(수미상관) */
       },
-      notes: '' },
+      notes: '수미상관: 1장의 점화가 다시 일어나고, 4장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립을 지킵니다.' },
 
     { id: 'discussion', scene: 'discussion', act: 5, seconds: 40,
       kicker: 'DISCUSSION', heading: '함께 생각해 볼 질문',
