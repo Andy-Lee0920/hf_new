@@ -54,12 +54,28 @@ window.FACTS = (() => {
   add('ip-fee', '0%', 'Inference Providers 중개 수수료(파트너 정가 그대로)', '2026', IP);
   add('ip-hf-share', '$0', 'Inference Providers 거래에서 HF에 남는 몫', '2026', IP);
 
+  /* 허브 비교(5장) */
+  add('cmp-hf-rev', '≈ $1.5억', 'Hugging Face 연 매출', '2026', S('The Information', 'HF 매출 추정', '2026'), { note: '추정' });
+  add('cmp-hf-users', '1,800만', 'Hub 사용자 수', '2026', NVA);
+  add('cmp-hf-per', '≈ $8', 'HF 사용자 1인당 연 매출(매출÷사용자 수)', '2026', S('계산', 'cmp-hf-rev ÷ cmp-hf-users', '2026'), { note: '계산·추정' });
+  add('cmp-hf-val', '$129.3억', 'NVIDIA의 HF 인수가($12.93B)', '2026', K8);
+  const TC = S('TechCrunch', 'Microsoft의 GitHub 인수 보도', '2018-06');
+  add('cmp-gh-rev', '$2억~3억', 'GitHub 연 매출(인수 시점)', '2018-06', TC, { note: '보도' });
+  add('cmp-gh-users', '2,800만', 'GitHub 사용자 수(인수 시점)', '2018-06', TC);
+  add('cmp-gh-per', '$7~11', 'GitHub 사용자 1인당 연 매출(매출÷사용자 수)', '2018-06', S('계산', 'cmp-gh-rev ÷ cmp-gh-users', '2018'), { note: '계산' });
+  add('cmp-gh-val', '$75억', 'Microsoft의 GitHub 인수가($7.5B)', '2018-06', TC);
+  add('cmp-dk-rev', '$2.07억', 'Docker ARR', '2024', S('Sacra', 'Docker ARR', '2024'), { note: 'ARR' });
+  add('cmp-dk-users', '2,000만+', 'Docker 월간 개발자 수', '2024-07', S('Docker', '회사 발표', '2024-07'), { note: '월간' });
+  add('cmp-dk-per', '≈ $10', 'Docker 사용자 1인당 연 매출(ARR÷사용자 수)', '2024', S('계산', 'cmp-dk-rev ÷ cmp-dk-users', '2024'), { note: '계산' });
+  add('cmp-dk-val', '$21억', 'Docker 기업가치(2022 투자 라운드)', '2022-03', S('Docker', '2022 투자 발표', '2022-03'));
+
   /* 수요 집중 */
   const SO = S('Hugging Face · Longpre et al.', 'State of Open Source on Hugging Face: Spring 2026 · Economies of Open Intelligence', '2026');
   add('hub-lowdl-share', '≈ 50%', '다운로드 200회 미만인 모델의 비중', '2026', SO);
   add('hub-lowdl-n', '200회', '위 기준의 다운로드 수', '2026', SO);
   add('hub-top-share', '49.6%', '상위 0.01% 모델이 차지하는 다운로드 비중', '2026', SO);
   add('hub-top-pct', '0.01%', '위 기준의 상위 비율', '2026', SO);
+  add('hub-top-n', '300개', '상위 0.01%에 해당하는 모델 수', '2026', SO, { note: '0.01% × Hub 모델 약 300만(hub-models) 계산·근사' });
 
   /* 칩 시장 */
   add('amd-anthropic-gw', '최대 2GW', 'Anthropic–AMD MI450 계약 규모', '2026-07', S('Anthropic 발표(Constellation Research) · eWeek', 'AMD MI450 계약', '2026-07'));
@@ -69,6 +85,16 @@ window.FACTS = (() => {
 
   /* 규제 */
   add('doj-date', '2026.10', '미 법무부 검토 보도 시점', '2026-10', S('The Decoder(Reuters 보도 인용)', '미 법무부의 인수 검토', '2026-10'));
+
+  /* NVIDIA 약속 · 유인 비교(11장) */
+  add('nv-pledge-date', '2026.9', 'NVIDIA가 8-K·블로그로 플랫폼 개방 약속을 밝힌 시점', '2026-09', S('NVIDIA', 'SEC Form 8-K · NVIDIA Blog', '2026-09'));
+  const NVQ = S('NVIDIA', 'Q2 FY27 실적 발표', '2026-08');
+  add('nv-dc-q', '$890억', 'NVIDIA 데이터센터 분기 매출(Q2 FY27)', '2026-08', NVQ, { value: 89 });
+  add('nv-q-label', 'Q2 FY27', 'nv-dc-q의 회계 분기', '2026-08', NVQ);
+  add('q-days', '91일', '한 분기의 일수(환산 기준)', '2026-08', S('계산', '분기 일수', '2026'), { note: '계산' });
+  const HRS = S('계산', 'cmp-hf-rev ÷ (nv-dc-q ÷ q-days ÷ 24)', '2026');
+  add('hf-rev-hours-exact', '약 3.7시간', 'HF 연 매출(≈$1.5억)이 NVIDIA 데이터센터 매출 몇 시간 분량인지: 1.5억 ÷ (890억 ÷ 91일 ÷ 24시간) ≈ 3.68', '2026', HRS, { note: '계산·추정(HF 매출이 추정치)' });
+  add('hf-rev-hours', '≈ 4시간', 'hf-rev-hours-exact의 반올림 표기', '2026', HRS, { note: '계산·추정' });
 
   /* 선례 */
   add('gh-year', '2018', 'Microsoft의 GitHub 인수 연도', '2018-06', S('Microsoft', 'GitHub 인수 발표', '2018-06'));

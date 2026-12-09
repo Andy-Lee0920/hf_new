@@ -1,9 +1,41 @@
-/* 11장 · 약속과 유인 */
-.scene-tidal .tcard h3 { margin: 0 0 10px; font-size: 18px; }
-.scene-tidal .tcard p { margin: 3px 0; font-size: 19px; }
-.scene-tidal .tcard .note { margin-top: 8px; font-size: 16px; color: var(--mute); }
-.scene-tidal .c-g h3 { color: var(--g); } .scene-tidal .c-g { border-color: rgba(118,185,0,.55); }
-.scene-tidal .c-o h3 { color: var(--o); } .scene-tidal .c-o { border-color: rgba(255,157,0,.55); }
-.scene-tidal .l1, .scene-tidal .l2 { text-align: center; }
-.scene-tidal .l1 { font-size: 24px; font-weight: 800; }
-.scene-tidal .l2 { font-size: 20px; color: #c9c9d0; }
+/* 11장 · 약속과 유인 (위치·크기는 Kit.box, 1600×900 좌표) */
+
+/* 렌즈 알약 아래 보조 문구 (920,106) w600 */
+.scene-tidal .lensnote { text-align: right; font-size: 14px; color: var(--mute); }
+
+/* ── 말풍선: 공개 발언 (80,160) w860 ── */
+.scene-tidal .card.say { border: 1.5px solid rgba(118,185,0,.7); padding: 16px 24px 18px; }
+.scene-tidal .card.say::before,
+.scene-tidal .card.say::after { content: ""; position: absolute; width: 0; height: 0; border-style: solid; border-color: transparent; }
+.scene-tidal .card.say::before { left: 60px; bottom: -14px; border-width: 14px 12px 0 12px; border-top-color: rgba(118,185,0,.7); }
+.scene-tidal .card.say::after  { left: 62px; bottom: -11px; border-width: 12px 10px 0 10px; border-top-color: var(--card); }
+.scene-tidal .slabel { font-size: 15px; font-weight: 700; color: var(--g); }
+.scene-tidal .squotes { margin-top: 8px; font-size: 21px; font-style: italic; line-height: 1.35; color: #c9c9d0; opacity: .85; white-space: nowrap; overflow: hidden; }
+.scene-tidal .squotes .q { display: inline-block; margin-right: 28px; }
+.scene-tidal .squotes .q:last-child { margin-right: 0; }
+
+/* ── DOJ 카드 (970,160) w550 ── */
+.scene-tidal .card.doj { border-color: rgba(255,157,0,.6); padding: 16px 22px; }
+.scene-tidal .dtitle { font-size: 19px; font-weight: 700; color: var(--o); }
+.scene-tidal .dline { margin-top: 6px; font-size: 16px; line-height: 1.4; color: #c9c9d0; }
+.scene-tidal .dnote { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+
+/* ── 2행 유인 카드: y410, w330, h250 ── */
+.scene-tidal .card.inc { display: flex; flex-direction: column; justify-content: center; gap: 8px; height: 250px; }
+.scene-tidal .ilabel { align-self: flex-start; border: 1.5px solid; border-radius: 999px; padding: 3px 12px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.scene-tidal .keep .ilabel { color: var(--y); border-color: var(--y); }
+.scene-tidal .tilt .ilabel { color: var(--g); border-color: var(--g); }
+.scene-tidal .card.tilt { border-color: rgba(118,185,0,.55); }
+
+.scene-tidal .ibig { font-size: 23px; font-weight: 700; line-height: 1.3; color: #fff; }
+.scene-tidal .keep .ismall { font-size: 16px; line-height: 1.4; color: var(--mute); }
+
+.scene-tidal .inum { display: inline-block; align-self: flex-start; transform-origin: 0 50%; font-size: 56px; font-weight: 800; line-height: 1; color: var(--g); }
+.scene-tidal .ilines { font-size: 18px; line-height: 1.35; color: #fff; }
+.scene-tidal .tilt .ismall { font-size: 14px; line-height: 1.4; color: var(--mute); }
+
+/* ── 가운데 시각화 이름표 (나머지는 캔버스) ── */
+.scene-tidal .vlab { font-size: 16px; line-height: 1.35; color: #c9c9d0; text-align: center; }
+.scene-tidal .vlab.hf { font-size: 17px; font-weight: 700; color: var(--y); }
+.scene-tidal .vlab.nv { font-size: 17px; font-weight: 700; color: var(--g); }
+.scene-tidal .vask { font-size: 24px; font-weight: 700; line-height: 1.3; color: #fff; text-align: center; }

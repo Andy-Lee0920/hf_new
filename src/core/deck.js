@@ -6,8 +6,8 @@
    - going forward, the new slide's animation starts by itself 0.35 s into the morph (→ during that = jump to its end)
    - one paused GSAP timeline per slide, played to the end on ONE click (no build steps inside a slide)
    - per slide: ready (pos 0) → playing → done (pos 1)
-         →/Space/PageDown/Enter/click : ready → play · playing → jump to the end · done → next slide (plays by itself)
-         ←/PageUp                      : playing/done → this slide's ready · ready → previous slide (done)
+         →/Space/PageDown/Enter/right-half click : ready → play · playing → jump to the end · done → next slide (plays by itself)
+         ←/PageUp/left-half click                : playing/done → this slide's ready · ready → previous slide (done)
          R replay · Home/End first/last slide · G overview · N speaker notes · F fullscreen
    - no video-player UI. Dev: #s=N (1-based) [&p=K | &t=end | &t=<sec>] [&a=<sec> freezes the ambient clock]
 
@@ -215,7 +215,7 @@ window.Deck = (() => {
     });
     addEventListener('click', e => {
       if (e.button !== 0 || ov || e.target.closest('[data-click]')) return;
-      next();
+      if (e.clientX < innerWidth / 2) prev(); else next();
     });
   }
 
