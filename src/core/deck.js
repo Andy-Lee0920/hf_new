@@ -25,18 +25,21 @@ window.Deck = (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = () => gsap.ticker.time;
 
-  function wrapTl(tl) {
-    /* one click plays the whole timeline (labels stepN inside a scene are only markers, not stops) */
+  function wrapTl(tl, stops = []) {
+    /* one click plays the whole timeline (labels stepN inside a scene are only markers, not stops).
+       A scene may opt in to extra click stops by returning stops: ['label', …] — each label splits the timeline
+       into one more click step (used by slide 3's Hub reveal, 2026-12-12 user request). */
     const end = tl.duration();
+    const marks = [0, ...stops.map(l => tl.labels[l]).filter(t => t > 0 && t < end).sort((a, b) => a - b), end];
     let tw = null;
     const stop = () => { if (tw) { tw.kill(); tw = null; } };
     return {
-      steps: 1,
-      at(k) { stop(); tl.pause(k ? end : 0); },
+      steps: marks.length - 1,
+      at(k) { stop(); tl.pause(marks[k]); },
       play(k, cb) {
-        stop(); tl.pause(0);
-        if (end <= 0) { cb && cb(); return; }
-        tw = tl.tweenFromTo(0, end, { ease: 'none', onComplete: () => { tw = null; cb && cb(); } });
+        stop(); const a = marks[k - 1], b = marks[k]; tl.pause(a);
+        if (b <= a) { cb && cb(); return; }
+        tw = tl.tweenFromTo(a, b, { ease: 'none', onComplete: () => { tw = null; cb && cb(); } });
       },
       seek(t) { stop(); tl.pause(Math.min(t, end)); },
       leave() { stop(); },
@@ -66,7 +69,7 @@ window.Deck = (() => {
         const ctx = { index: i, count: D.slides.length, fact: Facts.get, text: Facts.text, stage: Stage };
         const r = await def.build(root, s, ctx);
         if (r.tl && window.Motion && Motion.apply) Motion.apply(s.scene, r.tl, r.els || {}, ctx);   /* animator's entrances / emphasis */
-        ctl = r.ctl ? wrapOneShot(r.ctl) : wrapTl(r.tl || gsap.timeline({ paused: true }));
+        ctl = r.ctl ? wrapOneShot(r.ctl) : wrapTl(r.tl || gsap.timeline({ paused: true }), r.stops);
         if (r.draw) ctl.draw = r.draw;
       }
       root.hidden = true;

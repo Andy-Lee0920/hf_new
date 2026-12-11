@@ -82,6 +82,12 @@ window.DECK = {
           ["Spaces", "AI 데모 앱을 올려 바로 실행하는 공간", "누구나 브라우저에서 체험"],
         ],
         money: ["돈은 어떻게 버나", "대부분 무료 · 수익은 Pro 구독 · Enterprise Hub · 컴퓨트(추론 · GPU)"],
+        /* 클릭 한 번 더: Hub 카드가 빛나고 이 문구가 겹쳐 뜬다 → 다음 클릭에 4장 */
+        reveal: {
+          kicker: "그런데 이 Hub를 보면",
+          line: '서로 경쟁하는 회사들이 <b class="y">한곳에</b> 모델을 올린다',
+          names: "Meta · Google · NVIDIA · Qwen · DeepSeek · Mistral",
+        },
         star: "Hugging Face",
       },
       takeaway:
