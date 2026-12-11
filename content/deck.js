@@ -15,7 +15,7 @@ window.DECK = {
       body: {
         emoji: "🤗",
         subtitle: "모든 것을 끌어당기는 별 — 오픈소스 AI의 중심",
-        footer: "Digital & Platform Business · [발표자] · [날짜]",
+        footer: "Digital & Platform Business · 이준현 & 김규동",
       },
       notes: "",
     },
@@ -29,22 +29,22 @@ window.DECK = {
       heading: "중립성의 역설",
       body: {
         lines: [
-          'NVIDIA가 {{deal-usd-ko}}에 산 것은 <b class="y">HF의 중립</b>',
-          "그런데 사는 순간, <b>그 중립이 사라질 수 있다</b>",
+          'NVIDIA가 {{deal-usd-ko}}에 산 것은 <b class="y">HF의 중립성</b>',
+          "그런데 사는 순간, <b>그 중립성이 사라질 수 있다</b>",
         ],
         acts: [
-          ["1막", "중립으로 이겼다", "누구 편도 아니어서 모두가 모였다"],
+          ["1막", "중립성으로 이겼다", "누구 편도 아니어서 모두가 모였다"],
           [
             "2막",
-            "중립은 돈이 되지 않았다",
+            "중립성은 돈이 되지 않았다",
             "가치는 만들고, 수익은 남이 가져갔다",
           ],
           [
             "3막",
-            "그 중립이 NVIDIA에게 가장 비쌌다",
+            "그 중립성이 NVIDIA에게 가장 비쌌다",
             "CUDA를 떠나는 시장에서 남은 마지막 길목",
           ],
-          ["4막", "대가는 중립 그 자체", "약속은 문서에, 유인은 구조에"],
+          ["4막", "대가는 중립성 그 자체", "약속은 문서에, 유인은 구조에"],
         ],
         star: "Hugging Face",
       },
@@ -57,7 +57,7 @@ window.DECK = {
       scene: "hub",
       act: 1,
       seconds: 65,
-      kicker: "1막 · 중립으로 이겼다",
+      kicker: "1막 · 중립성으로 이겼다",
       heading: "경쟁사들이 한곳에 모델을 올리는 이유",
       lens: "양면시장",
       body: {
@@ -87,7 +87,7 @@ window.DECK = {
         ],
       },
       takeaway:
-        "누구 편도 아니기 때문에, 경쟁자들의 모델이 한곳에 모인다 — 중립이 곧 플랫폼의 원천",
+        "누구 편도 아니기 때문에, 경쟁자들의 모델이 한곳에 모인다 — 중립성이 곧 플랫폼의 원천",
       takeawayY: 748,
       source: "NVIDIA 인수 발표 (2026.9) 기준 수치",
       notes: "",
@@ -98,7 +98,7 @@ window.DECK = {
       scene: "shareholders",
       act: 1,
       seconds: 55,
-      kicker: "1막 · 중립으로 이겼다",
+      kicker: "1막 · 중립성으로 이겼다",
       heading: "경쟁사들이 함께 산 지분",
       body: {
         planets: [
@@ -121,7 +121,7 @@ window.DECK = {
       },
       source: "Axios · Fortune · Futurum Group (시리즈 D 투자자 구성)",
       notes:
-        "지분 구조 자체가 중립의 증명. NVIDIA는 여럿 중 하나였다. 12장에서 이 그림이 다시 나온다.",
+        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 12장에서 이 그림이 다시 나온다.",
     },
 
     {
@@ -129,8 +129,8 @@ window.DECK = {
       scene: "revenue",
       act: 2,
       seconds: 70,
-      kicker: "2막 · 중립의 비용 · Q1",
-      heading: "중립 중개자는 큰돈을 벌지 못한다",
+      kicker: "2막 · 중립성의 비용 · Q1",
+      heading: "중립적 중개자는 큰돈을 벌지 못한다",
       lens: "개방 vs 통제 트레이드오프",
       body: {
         tableTitle:
@@ -202,7 +202,7 @@ window.DECK = {
       scene: "longtail",
       act: 2,
       seconds: 65,
-      kicker: "2막 · 중립의 비용 · Q2",
+      kicker: "2막 · 중립성의 비용 · Q2",
       heading: "광장의 주인은 소수의 대형 모델",
       lens: "롱테일",
       body: {
@@ -239,19 +239,19 @@ window.DECK = {
       scene: "refusal",
       act: 2,
       seconds: 50,
-      kicker: "2막 · 중립의 비용",
-      heading: "그래도 중립을 지키려 한 거절",
+      kicker: "2막 · 중립성의 비용",
+      heading: "그래도 중립성을 지키려 한 거절",
       body: {
         when: "{{nv-offer-year}} · NVIDIA의 제안",
         amount: "{{nv-offer-amount}}",
         terms: "기업가치 {{nv-offer-valuation}} 조건 투자",
         stamp: "✕ 거절",
-        why: "최대 주주가 생기면 중립이 흔들린다 — 창업자들의 판단",
+        why: "최대 주주가 생기면 중립성이 흔들린다 — 창업자들의 판단",
         star: "Hugging Face",
         planet: "NVIDIA",
       },
       takeaway:
-        "돈이 부족해도 거리를 지켰다 — 이 시점까지 중립은 HF가 가장 아끼는 자산이었다",
+        "돈이 부족해도 거리를 지켰다 — 이 시점까지 중립성은 HF가 가장 아끼는 자산이었다",
       takeawayY: 740,
       source: "Fortune (2026.9) · Galaxy Research",
       notes: "",
@@ -262,7 +262,7 @@ window.DECK = {
       scene: "positioning",
       act: 3,
       seconds: 70,
-      kicker: "3막 · 중립의 가격",
+      kicker: "3막 · 중립성의 가격",
       heading: "왜 NVIDIA는 Hugging Face를 인수하려 하나",
       lens: "멀티호밍",
       body: {
@@ -270,7 +270,7 @@ window.DECK = {
           left: "폐쇄형",
           right: "오픈",
           top: "▲ 특정 하드웨어 종속",
-          bottom: "▼ 멀티칩 · 자체 칩 · 칩 중립",
+          bottom: "▼ 멀티칩 · 자체 칩 · 칩 중립성",
         },
         pills: {
           openai: "OpenAI",
@@ -296,7 +296,7 @@ window.DECK = {
           ],
           [
             "y",
-            "③ 남은 빈칸 = 오픈 + 칩 중립",
+            "③ 남은 빈칸 = 오픈 + 칩 중립성",
             "개발자가 모델을 고르는 첫 화면. NVIDIA가 아니어서 모두가 오는 곳",
           ],
         ],
@@ -311,7 +311,7 @@ window.DECK = {
       scene: "price",
       act: 3,
       seconds: 70,
-      kicker: "3막 · 중립의 가격",
+      kicker: "3막 · 중립성의 가격",
       heading: "{{deal-usd-ko}}는 무엇의 값인가",
       body: {
         amount: "{{deal-usd}}",
@@ -356,7 +356,7 @@ window.DECK = {
       scene: "why",
       act: 3,
       seconds: 65,
-      kicker: "3막 · 중립의 가격 · Q3",
+      kicker: "3막 · 중립성의 가격 · Q3",
       heading: "제안을 거절했던 HF는 왜 먼저 찾아갔나",
       body: {
         approach: [
@@ -390,7 +390,7 @@ window.DECK = {
         star: "Hugging Face",
         planet: "NVIDIA",
       },
-      takeaway: "혼자 중립을 지키는 것보다, 파는 편이 나아졌다",
+      takeaway: "혼자 중립성을 지키는 것보다, 파는 편이 나아졌다",
       takeawayY: 715,
       source: "Futurum Group · Fortune (2026.9) · Yahoo Finance(Quartz, CNBC 인터뷰 인용, 2026.9) · 우리 조 해석(가설)",
       notes: "",
@@ -401,8 +401,8 @@ window.DECK = {
       scene: "tidal",
       act: 4,
       seconds: 70,
-      kicker: "4막 · 중립의 대가",
-      heading: '약속은 말일 뿐 — <span class="y">중립은 구조로 지켜질까</span>',
+      kicker: "4막 · 중립성의 대가",
+      heading: '약속은 말일 뿐 — <span class="y">중립성은 구조로 지켜질까</span>',
       lens: "플랫폼 흡수",
       body: {
         lensNote: "보완재 기업이 플랫폼을 사서, 이용을 자기 제품 쪽으로 묶는 것",
@@ -418,7 +418,7 @@ window.DECK = {
         keep: {
           label: "지킬 유인",
           big: "기울면 경쟁 칩사 · 모델사가 떠난다",
-          small: "NVIDIA가 {{deal-usd-ko}}를 주고 산 중립의 가치도 함께 사라진다",
+          small: "NVIDIA가 {{deal-usd-ko}}를 주고 산 중립성의 가치도 함께 사라진다",
         },
         tilt: {
           label: "기울 유인",
@@ -438,7 +438,7 @@ window.DECK = {
       source:
         "NVIDIA SEC Form 8-K · NVIDIA Blog (2026.9) · NVIDIA Q2 FY27 실적 발표 (2026.8) · Reuters (2026.10.28) · HF 매출: Sacra 연환산 추정 · 시간 환산은 자체 계산",
       notes:
-        "NVIDIA의 개방 약속에는 기간도, 감독 장치도, 위반 시 제재도 없어서 말일 뿐이고, 그래서 미 법무부는 구조를 묻고 있습니다. 아직은 문의 단계입니다. 기울면 경쟁 칩사와 모델사가 떠나고 NVIDIA가 돈 주고 산 중립의 가치도 사라지지만, HF의 1년 매출은 NVIDIA 데이터센터 매출 몇 시간치에 불과해 기울 유인도 큽니다. 어느 쪽이 이길지는 질문으로 남겨 두겠습니다.",
+        "NVIDIA의 개방 약속에는 기간도, 감독 장치도, 위반 시 제재도 없어서 말일 뿐이고, 그래서 미 법무부는 구조를 묻고 있습니다. 아직은 문의 단계입니다. 기울면 경쟁 칩사와 모델사가 떠나고 NVIDIA가 돈 주고 산 중립성의 가치도 사라지지만, HF의 1년 매출은 NVIDIA 데이터센터 매출 몇 시간치에 불과해 기울 유인도 큽니다. 어느 쪽이 이길지는 질문으로 남겨 두겠습니다.",
     },
 
     {
@@ -446,8 +446,8 @@ window.DECK = {
       scene: "branches",
       act: 4,
       seconds: 70,
-      kicker: "4막 · 중립의 대가",
-      heading: "중립이 깨지는 네 갈래",
+      kicker: "4막 · 중립성의 대가",
+      heading: "중립성이 깨지는 네 갈래",
       titleTag: "가설",
       body: {
         signal: "신호",
@@ -484,7 +484,7 @@ window.DECK = {
       scene: "precedents",
       act: 4,
       seconds: 65,
-      kicker: "4막 · 중립의 대가",
+      kicker: "4막 · 중립성의 대가",
       heading: "소유주를 따라간 오픈 플랫폼들",
       body: {
         head: ["선례", "인수", "당시 약속 · 구조", "이후"],
@@ -510,7 +510,7 @@ window.DECK = {
           [
             "NVIDIA → Hugging Face",
             "{{deal-year}} · {{deal-usd}}",
-            "개방 유지 · 칩 중립",
+            "개방 유지 · 칩 중립성",
             "?",
           ],
         ],
@@ -529,7 +529,7 @@ window.DECK = {
       act: 5,
       seconds: 70,
       kicker: "결론 · 제언",
-      heading: "중립을 지키는 세 가지 구조",
+      heading: "중립성을 지키는 세 가지 구조",
       titleTag: "우리 조 제언",
       body: {
         /* [번호 · 이름, 제목, [항목], 작은 글씨?] */
@@ -563,8 +563,8 @@ window.DECK = {
         ],
         orbitLine: "지분은 넘어가도, 기술 주권은 함께",
         answers:
-          '<b class="y">Q1</b> 중립은 만든 가치만큼 수익이 되지 않았다 · <b class="y">Q2</b> 공급 집중은 인수로 풀리지 않는다 · <b class="y">Q3</b> HF는 이제 NVIDIA 생태계의 방어선',
-        last: "중립을 지키는 것은 약속이 아니라, 인수 종결 전에 걸어 두는 구조다",
+          '<b class="y">Q1</b> 중립성은 만든 가치만큼 수익이 되지 않았다 · <b class="y">Q2</b> 공급 집중은 인수로 풀리지 않는다 · <b class="y">Q3</b> HF는 이제 NVIDIA 생태계의 방어선',
+        last: "중립성을 지키는 것은 약속이 아니라, 인수 종결 전에 걸어 두는 구조다",
         orbiters: [
           "NVIDIA",
           "AMD",
@@ -579,7 +579,7 @@ window.DECK = {
       source:
         "European Commission IP/23/2705 (2023.5) · PC Gamer (2023.5, 독립 감독인) · Hugging Face Blog (2026.4, safetensors) · 세 가지 구조는 우리 조 제안",
       notes:
-        "수미상관: 1장의 점화가 다시 일어나고, 4장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립을 지킵니다.",
+        "수미상관: 1장의 점화가 다시 일어나고, 4장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립성을 지킵니다.",
     },
 
     {
@@ -593,7 +593,7 @@ window.DECK = {
         questions: [
           [
             "Q1",
-            "중립은 '약속'으로 지켜지나, '구조'로만 지켜지나?",
+            "중립성은 '약속'으로 지켜지나, '구조'로만 지켜지나?",
             [
               "약속과 평판 — GitHub는 {{gh-indep}}간 독립 운영됐다",
               "구조뿐 — MySQL은 결국 포크로 갈라졌다",
