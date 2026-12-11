@@ -270,7 +270,7 @@ window.DECK = {
       act: 2,
       seconds: 65,
       kicker: "2막 · 중립성의 비용 · Q2",
-      heading: "광장의 주인은 소수의 대형 모델",
+      heading: "Hugging Face가 만든 광장의 주인은 소수의 대형 모델",
       lens: "롱테일",
       body: {
         big1: [
