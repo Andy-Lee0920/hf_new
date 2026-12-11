@@ -1,17 +1,19 @@
-/* Slide 14 · 결론 — HF가 중립을 지키는 세 가지 조건. 수미상관: 1장(콜드 오픈)의 점화와 4장의 궤도를 다시 부른다.
+/* Slide 14 · 결론 — 중립을 지키는 세 가지 구조(우리 조 제언). 수미상관: 1장(콜드 오픈)의 점화와 4장의 궤도를 다시 부른다.
    One click (≈ 6.6 s):
      0.00–1.30  늘어난 별(11장의 조석)이 흩어진 입자를 다시 끌어당김 — 꼬리가 거꾸로 빨려 듦
      1.30–1.65  압축: 작아지고 떨리며 밝아짐
      1.65       재점화: 섬광 · 충격파 링 2개 · 빛줄기 · 분출 입자 · 별이 원형으로
-     2.00–3.40  조건 1·2·3: 고리 하나 + 카드 하나씩(카드는 노란 빛으로 점등), 고리 위로 불꽃이 돈다
-     3.30–5.00  NVIDIA 행성이 물러나고, 4장의 8개 회사가 같은 크기·같은 간격으로 궤도에 돌아온다(NVIDIA도 그중 하나)
+     2.00–3.40  구조 1·2·3: 고리 하나 + 카드 하나씩(카드는 노란 빛으로 점등), 고리 위로 불꽃이 돈다
+     3.30–5.00  NVIDIA 행성이 물러나고, 4장의 8개 회사가 같은 크기·같은 간격으로 궤도에 돌아온다(NVIDIA도 그중 하나) + 궤도 아래 한 줄
      4.60–6.60  Q1~Q3 답이 튀어 오르고, 마지막 줄이 빛으로 훑어진다
    All of it is a function of the timeline; only twinkle/orbit/ray rotation use the ambient clock A. */
 Scenes.register('conditions', {
   build(root, slide, ctx) {
     const B = slide.body, T = s => ctx.text(s), F = Kit.frame(root, slide, ctx), box = (...a) => Kit.box(root, ...a);
-    const cards = B.cards.map(([n, t, d], i) => box('card ccard', `<div class="n">${T(n)}</div><div class="t">${T(t)}</div><div class="d">${T(d)}</div>`, 145 + i * 445, 424, 420, 168));
-    const ans = box('ans', T(B.answers), 0, 636, 1600), last = box('lastline', `<span>${T(B.last)}</span>`, 0, 690, 1600);
+    const cards = B.cards.map(([n, t, d, s], i) => box('card ccard',
+      `<div class="n">${T(n)}</div><div class="t">${T(t)}</div><ul>${d.map(x => `<li>${T(x)}</li>`).join('')}</ul>${s ? `<div class="s">${T(s)}</div>` : ''}`, 80 + i * 488, 450, 464, 206));
+    const oline = box('oline', T(B.orbitLine), 0, 400, 1600);
+    const ans = box('ans', T(B.answers), 0, 684, 1600), last = box('lastline', `<span>${T(B.last)}</span>`, 0, 730, 1600);
     const qs = [...ans.querySelectorAll('b')], shine = last.querySelector('span');
     const names = (B.orbiters || []).map(T);
 
@@ -49,6 +51,7 @@ Scenes.register('conditions', {
     /* ⑤ the planet steps back, the eight return to one orbit */
     tl.to(st, { px: 2350, duration: 1.1, ease: 'power2.in' }, 3.3)
       .to(st, { m: 1, duration: 1.7, ease: 'none' }, 3.3);
+    Kit.rise(tl, oline, 4.1, { d: .6, y: 10 });
     /* ⑥ answers + last line */
     Kit.rise(tl, ans, 4.6, { d: .5 });
     tl.fromTo(qs, { scale: 0, display: 'inline-block' }, { scale: 1, duration: .45, ease: 'back.out(3)', stagger: .15 }, 4.7);
@@ -58,7 +61,7 @@ Scenes.register('conditions', {
 
     const SP = Cosmos.sprite(255, 210, 30), SW = Cosmos.sprite(255, 245, 220);
     const ORX = 640, ORY = 116;
-    return { tl, els: { ...F, cards, ans, last },
+    return { tl, els: { ...F, cards, oline, ans, last },
       draw(g, A) {
         const ig = st.ig;
         /* the NVIDIA planet: pushed by the shock wave, then steps back off-screen */

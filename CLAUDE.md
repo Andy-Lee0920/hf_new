@@ -77,17 +77,18 @@
 ### 인터페이스
 ```js
 ColdOpen.load(url?)                    // → Promise<content> (기본: src/coldopen/coldOpen.json)
-ColdOpen.init({ content, mount, sky, target, onProgress, onFinish })
+ColdOpen.init({ content, mount, sky, target, ambient, onProgress, onFinish })
   // mount: 덱 위 요소(1600×900) · sky: 1장 안, 제목 아래 요소(생략 시 mount)
-  // target(): 1장 별의 중심 {x,y} · onProgress(t, timing) · onFinish()
-ColdOpen.enter('start' | 'end')        // 0초에서 대기 / 마지막 프레임(재생하지 않음)
+  // target(): 1장 별의 중심 {x,y} · ambient(): 배경 시계(초), 대기 커서용 · onProgress(t, timing) · onFinish()
+ColdOpen.enter('start' | 'end')        // 0초에서 대기(터미널 + 깜박이는 커서) / 마지막 프레임(재생하지 않음)
 ColdOpen.play() · advance() · restart() · frame(t) · finish() · exit()
   // advance(): 대기·탐색 상태면 재생, 재생 중이면 끝으로 건너뜀, 이미 끝이면 false(덱이 다음 장으로)
   // exit(): front를 숨긴다. sky는 마지막 프레임을 유지한다
 ColdOpen.active · mode('idle'|'playing'|'frame'|'end') · time · duration · timing · rs · reducedMotion
 ```
-- **덱에서의 연결(`s01-title.js`)**: 1장의 ready는 `enter('start')`(검은 화면), 재생은 `play()`(7초), done은 `enter('end')`(제목 화면)이다. 재생 중 →를 누르면 `finish()`, 다른 장으로 이동할 때는 `exit()`가 호출된다. 2장에서 ←를 누르면 1장 done, 즉 콜드 오픈 마지막 프레임이 나오고 재생하지 않는다. `prefers-reduced-motion`이면 1장을 done 상태로 시작한다.
+- **덱에서의 연결(`s01-title.js`)**: 1장의 ready는 `enter('start')`(빈 터미널에서 커서가 깜박이는 대기 화면), 재생은 `play()`(7초), done은 `enter('end')`(제목 화면)이다. 재생 중 →를 누르면 `finish()`, 다른 장으로 이동할 때는 `exit()`가 호출된다. 2장에서 ←를 누르면 1장 done, 즉 콜드 오픈 마지막 프레임이 나오고 재생하지 않는다. `prefers-reduced-motion`이면 1장을 done 상태로 시작한다.
 - 정본과 다르게 한 점: 정본은 재생 중 Space를 누르면 처음부터 다시 재생하고, 끝나면 화면이 비었다. 모듈은 요구사항대로 재생 중에는 끝으로 건너뛰고, 끝 프레임을 유지한다.
+- **대기 화면**(2026-12-10 사용자 요청: 검은 화면이면 발표가 시작됐는지 알 수 없음): 정본의 0초는 검은 화면이지만, 1장 ready에서는 터미널을 미리 띄우고 커서를 배경 시계로 1.1초마다 깜박인다. 여기서 재생하면 0.25초까지 터미널을 그대로 유지하고(페이드인 생략) 그 뒤는 정본과 같다. `frame(t)`(해시 `&t=`)는 모든 시각에서 정본 프레임을 그린다.
 
 ### 타이밍(초)
 | 구간 | 시각 |

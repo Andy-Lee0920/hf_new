@@ -130,7 +130,7 @@ window.DECK = {
       act: 2,
       seconds: 70,
       kicker: "2막 · 중립의 비용 · Q1",
-      heading: "중립 중개자는 돈을 벌지 못한다",
+      heading: "중립 중개자는 큰돈을 벌지 못한다",
       lens: "개방 vs 통제 트레이드오프",
       body: {
         tableTitle:
@@ -142,7 +142,7 @@ window.DECK = {
             sub: "2026",
             hl: true,
             cells: [
-              ["{{cmp-hf-rev}}", "추정"],
+              ["{{cmp-hf-rev}}", "연환산 추정"],
               ["{{cmp-hf-users}}", ""],
               ["{{cmp-hf-per}}", ""],
               ["{{cmp-hf-val}}", "NVIDIA 인수가"],
@@ -184,17 +184,17 @@ window.DECK = {
           mid: "Optimum",
           end: "Open · 개방",
           optimum: "최적점의 보상",
-          hf: "HF · 수수료 {{ip-fee}} — 가치 최대, 몫 ≈ 0",
+          hf: "HF · 수수료 {{ip-fee}} — 가치는 크고, 몫은 작다",
           docker: "Docker · 유료 전환",
         },
       },
       takeaway:
-        "HF는 ‘개방’의 끝에 섰다 — 산업에 더한 가치는 최대, 자기 몫은 0",
+        "HF는 ‘개방’의 끝에 섰다 — 산업에 더한 가치에 비해, 자기 몫은 매우 작다",
       takeawayY: 748,
       source:
-        "NVIDIA 발표(2026.9) · The Information 추정(HF 매출) · TechCrunch(2018, GitHub) · Sacra(Docker ARR 2024) · Docker(2024.7) · 1인당 수치는 매출÷사용자 수 계산",
+        "NVIDIA 발표(2026.9) · Sacra 추정(HF 연환산 매출, 2026.8) · TechCrunch(2018, GitHub) · Sacra(Docker ARR 2024) · Docker(2024.7) · 1인당 수치는 매출÷사용자 수 계산",
       notes:
-        "HF, GitHub, Docker는 모두 개발자가 모이는 독립 허브인데, 표의 노란 열처럼 사용자 한 명이 내는 연 매출은 셋 다 10달러 안팎, 같은 천장에 걸려 있습니다. 수업에서 배운 원칙대로 HF는 구글처럼 개방했지만, 개방한 것 위에서 돈을 벌 사업이 없었습니다. Shapiro와 Varian의 말로 보상은 산업에 더한 가치 곱하기 내 몫인데, HF는 가치를 가장 많이 더하고도 몫이 거의 0인 개방의 끝에 서 있고, Docker는 유료로 전환해 그 곡선을 거슬러 올라간 사례입니다.",
+        "HF, GitHub, Docker는 모두 개발자가 모이는 독립 허브인데, 표의 노란 열처럼 사용자 한 명이 내는 연 매출은 셋 다 10달러 안팎, 같은 천장에 걸려 있습니다. 수업에서 배운 원칙대로 HF는 구글처럼 개방했지만, 개방한 것 위에서 돈을 벌 사업이 없었습니다. Shapiro와 Varian의 말로 보상은 산업에 더한 가치 곱하기 내 몫인데, HF는 더한 가치에 비해 자기 몫이 매우 작은 개방의 끝에 서 있고, Docker는 유료로 전환해 그 곡선을 거슬러 올라간 사례입니다.",
     },
 
     {
@@ -218,7 +218,7 @@ window.DECK = {
         chart: {
           yAxis: "다운로드 수",
           xAxis: "모델 순위 (다운로드 많은 순) →",
-          headBig: "상위 {{hub-top-pct}} ≈ {{hub-top-n}} 모델",
+          headBig: "상위 {{hub-top-pct}} = {{hub-top-n}} 모델",
           headSmall: "전체 다운로드의 {{hub-top-share}}",
           tailBig: "모델 절반",
           tailSmall: "각각 다운로드 {{hub-lowdl-n}} 미만",
@@ -231,7 +231,7 @@ window.DECK = {
       source:
         "Hugging Face, State of Open Source on Hugging Face: Spring 2026 · Longpre et al., Economies of Open Intelligence",
       notes:
-        "전형적인 롱테일입니다. 상위 0.01퍼센트, 300개 정도의 모델이 전체 다운로드의 절반 가까이를 가져가고, 모델 절반은 하나당 다운로드가 200번도 안 됩니다. 그래프의 머리 부분은 보이도록 크게 늘려 그린 것이라 실제 비율과는 다릅니다. 핵심은 이 수요를 끌어오는 게 HF가 아니라 그 모델을 만든 대형 모델사라는 점입니다.",
+        "전형적인 롱테일입니다. 상위 0.01퍼센트, 200개 모델이 전체 다운로드의 절반 가까이를 가져가고, 모델 절반은 하나당 다운로드가 200번도 안 됩니다. 그래프의 머리 부분은 보이도록 크게 늘려 그린 것이라 실제 비율과는 다릅니다. 핵심은 이 수요를 끌어오는 게 HF가 아니라 그 모델을 만든 대형 모델사라는 점입니다.",
     },
 
     {
@@ -277,7 +277,8 @@ window.DECK = {
           anthropic: "Anthropic",
           google: "Google",
           nvidia: "NVIDIA",
-          meta: "Meta · Mistral",
+          meta: "Meta",
+          mistral: "Mistral",
           hf: "Hugging Face",
         },
         arrow: "인수",
@@ -286,7 +287,7 @@ window.DECK = {
           [
             "bl",
             "① 큰 고객이 CUDA를 떠난다",
-            "앤스로픽: TPU · Trainium · GPU 병행, AMD MI450 {{amd-anthropic-gw}} 계약 ({{amd-anthropic-date}}) · OpenAI–AMD 계약 ({{openai-amd-date}})",
+            "앤스로픽: TPU · Trainium · GPU 병행, AMD MI450 {{amd-anthropic-gw}} 계약 ({{amd-anthropic-date}}) · OpenAI–AMD 계약 ({{openai-amd-date}}) · 메타: AMD GPU {{meta-amd-gw}} 구매 발표 ({{meta-amd-date}})",
           ],
           [
             "o",
@@ -301,7 +302,7 @@ window.DECK = {
         ],
       },
       source:
-        "Anthropic 발표(Constellation Research) · eWeek (2026.7) · OpenAI · AMD 발표 (2025.10) · Futurum Group",
+        "Anthropic 발표(Constellation Research) · eWeek (2026.7) · SiliconANGLE (2026.7, Meta–AMD) · OpenAI · AMD 발표 (2025.10) · Futurum Group",
       notes: "",
     },
 
@@ -322,19 +323,31 @@ window.DECK = {
         splitText:
           "주주 지급 {{deal-payout}} + 직원 리텐션 최대 {{deal-retention}}",
         multiple: "추정 매출의 {{deal-rev-multiple}} (추정)",
-        gets: "NVIDIA가 손에 넣는 것",
-        cards: [
-          "모델 유통 채널",
-          "개발자 접점",
-          "수요 데이터",
-          "표준 라이브러리",
+        gets: "AI 가치사슬에서 NVIDIA가 손에 넣는 것",
+        tag: "우리 조 분석",
+        revHead: "수익",
+        rev: { big: "큼", small: "작음" },
+        /* 위 → 아래 = 가치사슬 순서. [단계, HF 자산?, 수익 big | small | null(표시 안 함)] */
+        chain: [
+          ["칩 · 클라우드", "", "big"],
+          ["모델 학습", "", null],
+          ["모델 유통", "HF Hub", "small"],
+          ["개발 도구", "transformers", "small"],
+          ["추론 · 배포", "", "big"],
         ],
-        last: "모두 'HF가 중립이라서' 모인 것",
+        /* [카드, 단계 위치(0부터, 3.5 = 4·5번째 단계 사이)] */
+        cards: [
+          ["모델 유통 채널", 2],
+          ["수요 데이터", 2],
+          ["표준 라이브러리", 3],
+          ["개발자 접점", 3.5],
+        ],
+        last: "NVIDIA가 사는 것은 기본값이 정해지는 길목",
         star: "Hugging Face",
         planet: "NVIDIA",
       },
       source:
-        "NVIDIA SEC Form 8-K (2026.9.2) · 매출 배수는 Sacra 등 추정치 기반 · 환율 1,400원/달러 가정",
+        "NVIDIA SEC Form 8-K (2026.9.2) · Fortune (2026.9, NVIDIA 블로그의 총액 인용) · 가치사슬과 수익 크기는 우리 조 분석 · 매출 배수는 Sacra 등 추정치 기반 · 환율 1,400원/달러 가정",
       notes: "",
     },
 
@@ -344,8 +357,14 @@ window.DECK = {
       act: 3,
       seconds: 65,
       kicker: "3막 · 중립의 가격 · Q3",
-      heading: "HF는 이번에는 왜 수락했나",
+      heading: "제안을 거절했던 HF는 왜 먼저 찾아갔나",
       body: {
+        approach: [
+          "fact",
+          "{{hf-approach-when}}, 들랑그 CEO가 젠슨 황에게 먼저 접근했다",
+          "본인이 CNBC에 밝힌 내용",
+        ],
+        /* [이름, 표시, 큰 글씨, 설명, 설명의 표시?] */
         cards: [
           [
             "엑시트",
@@ -361,18 +380,19 @@ window.DECK = {
           ],
           [
             "체력",
-            "hyp",
-            "규모 · 자원 · 가시성",
+            "say",
+            "{{hf-ceo-needs}}",
             "수익화 한계를 혼자 넘기 어려웠다",
+            "hyp",
           ],
         ],
-        tags: { fact: "사실", hyp: "가설" },
+        tags: { fact: "사실", say: "CEO 발언", hyp: "가설" },
         star: "Hugging Face",
         planet: "NVIDIA",
       },
-      takeaway: "중립을 지키는 비용이, 중립을 파는 가격보다 커졌다",
+      takeaway: "혼자 중립을 지키는 것보다, 파는 편이 나아졌다",
       takeawayY: 715,
-      source: "Futurum Group · Fortune (2026.9) · 우리 조 해석(가설)",
+      source: "Futurum Group · Fortune (2026.9) · Yahoo Finance(Quartz, CNBC 인터뷰 인용, 2026.9) · 우리 조 해석(가설)",
       notes: "",
     },
 
@@ -416,7 +436,7 @@ window.DECK = {
         },
       },
       source:
-        "NVIDIA SEC Form 8-K · NVIDIA Blog (2026.9) · NVIDIA Q2 FY27 실적 발표 (2026.8) · Reuters (2026.10.28) · HF 매출: The Information 추정 · 시간 환산은 자체 계산",
+        "NVIDIA SEC Form 8-K · NVIDIA Blog (2026.9) · NVIDIA Q2 FY27 실적 발표 (2026.8) · Reuters (2026.10.28) · HF 매출: Sacra 연환산 추정 · 시간 환산은 자체 계산",
       notes:
         "NVIDIA의 개방 약속에는 기간도, 감독 장치도, 위반 시 제재도 없어서 말일 뿐이고, 그래서 미 법무부는 구조를 묻고 있습니다. 아직은 문의 단계입니다. 기울면 경쟁 칩사와 모델사가 떠나고 NVIDIA가 돈 주고 산 중립의 가치도 사라지지만, HF의 1년 매출은 NVIDIA 데이터센터 매출 몇 시간치에 불과해 기울 유인도 큽니다. 어느 쪽이 이길지는 질문으로 남겨 두겠습니다.",
     },
@@ -485,7 +505,7 @@ window.DECK = {
             "Oracle → MySQL",
             "{{mysql-year}} (Sun 인수)",
             "GPL 오픈소스",
-            "창업자가 MariaDB로 포크 — 커뮤니티가 출구를 만들었다",
+            "인수 발표 후 창업자가 MariaDB로 선제 포크 ({{mariadb-year}})",
           ],
           [
             "NVIDIA → Hugging Face",
@@ -499,7 +519,7 @@ window.DECK = {
         "라이선스는 열려 있어도, 개발 주도권과 조직 독립성은 결국 소유주를 따라갔다",
       takeawayY: 720,
       source:
-        "Microsoft (2018.6) · GitHub Blog (2025.8) · Android Authority (2025.3) · Oracle (2010.1) · Widenius, MySQL–MariaDB",
+        "Microsoft (2018.6) · GitHub Blog (2025.8) · Android Authority (2025.3) · Oracle (2010.1) · @IT (2009.5, MariaDB)",
       notes: "",
     },
 
@@ -509,28 +529,42 @@ window.DECK = {
       act: 5,
       seconds: 70,
       kicker: "결론 · 제언",
-      heading: "HF가 중립을 지키는 세 가지 조건",
+      heading: "중립을 지키는 세 가지 구조",
+      titleTag: "우리 조 제언",
       body: {
+        /* [번호 · 이름, 제목, [항목], 작은 글씨?] */
         cards: [
           [
-            "01 · 독립성",
-            "독립 거버넌스",
-            "외부 인사가 참여하는 중립성 감독 기구",
+            "01 · 강제",
+            "구속력 있는 독립 감독",
+            [
+              "승인 조건: 멀티칩 지원 · 기본값 비차별 (예: {{ms-atvi-term}})",
+              "외부 감독인이 이행 확인",
+            ],
+            "선례: MS–Activision, EU {{ms-atvi-term}} 조건부 승인 ({{ms-atvi-year}})",
           ],
           [
-            "02 · 투명성",
-            "기본값 정책 공개",
-            "추천 · 기본값 · 리더보드 기준과 변경 이력 공개",
+            "02 · 확인",
+            "중립성 지표 공개",
+            [
+              "분기별 공개: 기본값 변경 이력 · 칩별 지원 범위",
+              "인수 전 수치를 기준선으로 비교",
+            ],
           ],
           [
-            "03 · 멀티벤더",
-            "칩사 공동 기술 위원회",
-            "AMD · 구글 · AWS가 로드맵에 참여",
+            "03 · 공동 운영",
+            "경쟁사와 함께 운영하는 표준",
+            [
+              "transformers를 중립 재단으로",
+              "기본값 변경 사전 공개 · 이의 제기권",
+            ],
+            "safetensors는 {{safetensors-date}} PyTorch Foundation 합류",
           ],
         ],
+        orbitLine: "지분은 넘어가도, 기술 주권은 함께",
         answers:
-          '<b class="y">Q1</b> 중립은 수익이 되지 않았다 · <b class="y">Q2</b> 공급 집중은 인수로 풀리지 않는다 · <b class="y">Q3</b> HF는 이제 NVIDIA 생태계의 방어선',
-        last: "중립을 지키는 것은 NVIDIA의 약속이 아니라, HF가 만드는 구조다",
+          '<b class="y">Q1</b> 중립은 만든 가치만큼 수익이 되지 않았다 · <b class="y">Q2</b> 공급 집중은 인수로 풀리지 않는다 · <b class="y">Q3</b> HF는 이제 NVIDIA 생태계의 방어선',
+        last: "중립을 지키는 것은 약속이 아니라, 인수 종결 전에 걸어 두는 구조다",
         orbiters: [
           "NVIDIA",
           "AMD",
@@ -542,6 +576,8 @@ window.DECK = {
           "Salesforce",
         ] /* 4장의 궤도를 다시 부른다(수미상관) */,
       },
+      source:
+        "European Commission IP/23/2705 (2023.5) · PC Gamer (2023.5, 독립 감독인) · Hugging Face Blog (2026.4, safetensors) · 세 가지 구조는 우리 조 제안",
       notes:
         "수미상관: 1장의 점화가 다시 일어나고, 4장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립을 지킵니다.",
     },

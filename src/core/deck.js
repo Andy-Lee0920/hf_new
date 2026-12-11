@@ -150,11 +150,14 @@ window.Deck = (() => {
     else { go(i, 0); if (tm) seek(+tm[1]); }
   }
 
+  /* ambient clock: seconds since the slide was shown (&a=<sec> freezes it) */
+  const ambient = () => frozenA != null ? frozenA : now() - shownAt;
+
   /* ── shared sky canvas: drawn every frame by the current slide's draw(g, A) ── */
   function frame() {
     const s = slides[cur];
     if (!s || !s.ctl.draw) { Cosmos.hide(); return; }
-    const A = frozenA != null ? frozenA : now() - shownAt;
+    const A = ambient();
     Cosmos.render(g => s.ctl.draw(g, A), A, frozenA != null ? frozenA : now());
   }
 
@@ -233,6 +236,7 @@ window.Deck = (() => {
   }
 
   return { start, next, prev, go, replay, seek, overview, notes,
+    get ambient() { return ambient(); },
     get index() { return cur; }, get pos() { return pos; }, get playing() { return playing; },
     get state() { const s = slides[cur]; return playing ? 'playing' : pos === 0 ? 'ready' : s && pos >= s.ctl.steps ? 'done' : 'step'; },
     get count() { return slides.length; }, get slides() { return slides; } };

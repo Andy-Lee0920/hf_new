@@ -1,5 +1,5 @@
 /* Slide 8 · 3막 — 멀티호밍 포지셔닝 맵(가설) + 카드 3장. NVIDIA → HF '인수' 초록 점선 화살표.
-   steps: ① 회사들이 맵에 등장 ② OpenAI·Anthropic이 아래로, NVIDIA가 오른쪽으로 + 카드 ①② ③ 화살표, HF가 빛남 + 카드 ③ */
+   steps: ① 회사들이 맵에 등장 ② OpenAI·Anthropic·Meta가 아래(멀티칩)로, NVIDIA가 오른쪽으로 + 카드 ①② ③ 화살표, HF가 빛남 + 카드 ③ */
 Scenes.register('positioning', {
   build(root, slide, ctx) {
     const B = slide.body, T = s => ctx.text(s), F = Kit.frame(root, slide, ctx), box = (...a) => Kit.box(root, ...a);
@@ -7,22 +7,23 @@ Scenes.register('positioning', {
     box('axis l', T(B.axes.left), M.x + 14, CY - 13); box('axis r', T(B.axes.right), M.x + M.w - 14, CY - 13);
     box('axis t', T(B.axes.top), CX, M.y + 12); box('axis b', T(B.axes.bottom), CX, M.y + M.h - 36);
     const P = B.pills, pill = (k, cls, x, y) => { const e = box('pill ' + cls, T(P[k]), x, y); gsap.set(e, { xPercent: -50, yPercent: -50 }); return e; };
-    const pos = { openai: [178, 300], anthropic: [300, 338], google: [190, 568], nvidia: [420, 232], meta: [632, 282], hf: [628, 548] };
+    const pos = { openai: [178, 300], anthropic: [300, 338], google: [190, 568], nvidia: [420, 232], mistral: [632, 282], meta: [664, 334], hf: [628, 548] };
     const pl = {
       openai: pill('openai', 'bl', ...pos.openai), anthropic: pill('anthropic', 'bl', ...pos.anthropic), google: pill('google', 'bl', ...pos.google),
-      nvidia: pill('nvidia', 'gr', ...pos.nvidia), meta: pill('meta', 'wh', ...pos.meta), hf: pill('hf', 'hf', ...pos.hf),
+      nvidia: pill('nvidia', 'gr', ...pos.nvidia), mistral: pill('mistral', 'wh', ...pos.mistral), meta: pill('meta', 'wh', ...pos.meta), hf: pill('hf', 'hf', ...pos.hf),
     };
     const tag = box('tag hyp maptag', T(B.tag), M.x, 660);
     const cards = B.cards.map(([c, h, p], i) => box('card pcard c-' + c, `<h3>${T(h)}</h3><p>${T(p)}</p>`, 820, 168 + i * 166, 700, 150));
-    const MOVE = { openai: 168, anthropic: 186, nvidia: 84 };
+    const MOVE = { openai: 168, anthropic: 186, meta: 128, nvidia: 84 };
     const st = { mv: 0, ar: 0, hf: 0 };
 
     const tl = gsap.timeline({ paused: true }), step = Kit.stepper(tl);
-    step(); Kit.rise(tl, [pl.google, pl.openai, pl.anthropic, pl.nvidia, pl.meta, pl.hf], 0, { d: .5, stagger: .14 }); Kit.rise(tl, tag, .9, { d: .5 });
+    step(); Kit.rise(tl, [pl.google, pl.openai, pl.anthropic, pl.nvidia, pl.mistral, pl.meta, pl.hf], 0, { d: .5, stagger: .14 }); Kit.rise(tl, tag, .9, { d: .5 });
     let t = step();
     tl.to(st, { mv: 1, duration: 1.1, ease: 'power2.inOut' }, t)
       .to(pl.openai, { y: MOVE.openai, duration: 1.1, ease: 'power2.inOut' }, t)
       .to(pl.anthropic, { y: MOVE.anthropic, duration: 1.1, ease: 'power2.inOut' }, t)
+      .to(pl.meta, { y: MOVE.meta, duration: 1.1, ease: 'power2.inOut' }, t)
       .to(pl.nvidia, { x: MOVE.nvidia, duration: 1.1, ease: 'power2.inOut' }, t);
     Kit.rise(tl, cards.slice(0, 2), t + .4, { d: .6, stagger: .3 });
     t = step();

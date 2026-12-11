@@ -1,8 +1,12 @@
-/* 14장 · 세 가지 조건 */
+/* 14장 · 세 가지 구조 */
 .scene-conditions .ccard { border: 1.5px solid var(--y); }
 .scene-conditions .ccard .n { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; }
-.scene-conditions .ccard .t { margin-top: 8px; font-size: 25px; font-weight: 800; }
-.scene-conditions .ccard .d { margin-top: 6px; font-size: 18px; color: var(--mute); }
+.scene-conditions .ccard .t { margin-top: 4px; font-size: 25px; font-weight: 800; line-height: 1.35; }
+.scene-conditions .ccard ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.scene-conditions .ccard li { position: relative; padding-left: 14px; font-size: 18px; line-height: 1.55; color: #d6d6dc; letter-spacing: -.01em; }
+.scene-conditions .ccard li::before { content: ''; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--y); }
+.scene-conditions .ccard .s { position: absolute; left: 24px; bottom: 16px; font-size: 14px; color: var(--mute); }
+.scene-conditions .oline { text-align: center; font-size: 21px; font-weight: 700; color: var(--y); text-shadow: 0 0 6px #050507, 0 0 12px #050507; }
 .scene-conditions .ans { text-align: center; font-size: 19px; color: #d6d6dc; }
 .scene-conditions .lastline { text-align: center; font-size: 27px; font-weight: 800; }
 .scene-conditions .ans b { display: inline-block; }

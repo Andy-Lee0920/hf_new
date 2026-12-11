@@ -17,6 +17,10 @@
    (no real-time element: the cursor blink is a function of t too), so play / skip / restart /
    seek all land on the same frames.
 
+   Waiting (enter('start'), not in the reference): the terminal is already open and its cursor blinks on the
+   ambient clock, so the audience sees a live screen instead of black. play() from there keeps the terminal up
+   through its fade-in (t < HOLD), then typing starts in place. frame(t) always shows the reference frame.
+
    Layers (1600×900 logical px, scaled to the mount's width):
      front  over the deck — everything before the ignition (opaque background)
      sky    inside slide 1, under its title — everything from the ignition on (background,
@@ -25,7 +29,7 @@
 
    Interface
      ColdOpen.load(url?)  → Promise<content> (src/coldopen/coldOpen.json; needs a server)
-     ColdOpen.init({ content, mount, sky, target, onProgress, onFinish })
+     ColdOpen.init({ content, mount, sky, target, ambient, onProgress, onFinish })   ambient() → seconds, drives the waiting cursor
      ColdOpen.enter('start' | 'end') · play() · advance() · restart() · frame(t) · finish() · exit() · resize()
      getters: active, mode ('idle'|'playing'|'frame'|'end'), time, duration, timing, rs, reducedMotion */
 window.ColdOpen = (() => {
@@ -34,6 +38,7 @@ window.ColdOpen = (() => {
   const FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
   const MONO = '"JetBrains Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace';
   const INTRO_END = 5.2, F = 5.6, DUR = 7;
+  const HOLD = .25, BLINK = 1.1;   /* HOLD: terminal fully faded in, nothing typed yet · BLINK: waiting cursor period (s) */
   const TIMING = { introEnd: INTRO_END, compress: INTRO_END, ignite: F, title: 5.85, duration: DUR };
 
   /* ---------- utils (reference) ---------- */
@@ -48,6 +53,7 @@ window.ColdOpen = (() => {
   let R, IS, IJX, IJY, STARS, WINS, TERM, CMD, I_sx, I_sy, I_bx, I_by, I_sh, I_cs, I_cd, I_sw;
   let front, skyRoot, cvF, cvS, ctxF, ctxS, RS = 1, K = 1;
   let tl, active = false, mode = 'idle', lastDrawn = -1, lastP = -1;
+  let held = false, cursor = 1, lastCursor = -1;
 
   const dot = (sp, x, y, r, a) => CP.dot(ctx, sp, x, y, r, a, W, H);
   const glow = (x, y, r, a, col) => CP.glow(ctx, x, y, r, a, col);
@@ -102,7 +108,7 @@ window.ColdOpen = (() => {
       txt('❯', TERM.x + 24, TERM.y + 80, { size: 22, color: '#FFD21E', align: 'left', alpha: ta, font: MONO, weight: 700 });
       const s = CMD.slice(0, n); txt(s, TERM.x + 52, TERM.y + 80, { size: 22, color: '#f2f2f2', align: 'left', alpha: ta, font: MONO });
       ctx.font = `500 22px ${MONO}`; const cw = ctx.measureText(s).width;
-      if (t < 1.25 || Math.sin(t * 12) > 0) { ctx.globalAlpha = ta; ctx.fillStyle = '#f2f2f2'; ctx.fillRect(TERM.x + 54 + cw, TERM.y + 62, 11, 22); }
+      if (t < 1.25 || Math.sin(t * 12) > 0) { ctx.globalAlpha = ta * cursor; ctx.fillStyle = '#f2f2f2'; ctx.fillRect(TERM.x + 54 + cw, TERM.y + 62, 11, 22); }
       C.log.forEach((l, k) => {
         txt(l[1], TERM.x + 24, TERM.y + 120 + k * 30, { size: 17, color: '#8a8a94', align: 'left', alpha: ta * ss(l[0], l[0] + .08, t), font: MONO });
       });
@@ -183,12 +189,19 @@ window.ColdOpen = (() => {
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     }
   }
+  /* waiting cursor: on for half a period, off for half, with short soft edges */
+  function blink() {
+    if (!O.ambient || api.reducedMotion) return 1;
+    const p = (O.ambient() % BLINK) / BLINK;
+    return 1 - ss(.48, .56, p) + ss(.92, 1, p);
+  }
   function draw() {
     if (!active) return;
     const t = tl.time();
-    if (t === lastDrawn) return;
-    lastDrawn = t;
-    render(t);
+    cursor = mode === 'idle' ? blink() : 1;
+    if (t === lastDrawn && cursor === lastCursor) return;
+    lastDrawn = t; lastCursor = cursor;
+    render(held ? Math.max(t, HOLD) : t);
     if (t !== lastP) { lastP = t; O.onProgress && O.onProgress(t, TIMING); }
   }
 
@@ -227,8 +240,8 @@ window.ColdOpen = (() => {
     gsap.ticker.add(draw);
     return api;
   }
-  function show(t) { active = true; front.hidden = false; resize(); lastDrawn = -1; lastP = -1; tl.pause(t); }
-  function enter(at = 'start') { show(at === 'end' ? DUR : 0); mode = at === 'end' ? 'end' : 'idle'; draw(); }
+  function show(t) { active = true; held = false; front.hidden = false; resize(); lastDrawn = -1; lastP = -1; tl.pause(t); }
+  function enter(at = 'start') { show(at === 'end' ? DUR : 0); mode = at === 'end' ? 'end' : 'idle'; held = mode === 'idle'; draw(); }
   function play() { if (mode === 'idle' || mode === 'frame') { if (tl.time() >= DUR) tl.time(0); mode = 'playing'; tl.play(); } }
   function restart() { show(0); mode = 'playing'; tl.restart(); }
   function finish() {

@@ -1,5 +1,5 @@
 /* Slide 1 · title — opened by the cold open (src/coldopen/), which is this slide's clock.
-   ready = cold open at 0 s (black) · play = the 7 s cold open · done = its last frame = this title.
+   ready = the cold open's terminal, cursor blinking (waiting) · play = the 7 s cold open · done = its last frame = this title.
    The title is this slide's own: drawn on a canvas with the reference's text code and numbers
    (reference/A_gravity_intro_ignition.html, a1()), seeked by the cold open through onProgress.
    Words come from content/deck.js (heading, body.emoji / subtitle / footer).
@@ -39,6 +39,7 @@ Scenes.register('title', {
     let cb = null;
     ColdOpen.init({
       content: await ColdOpen.load(), mount: front, sky, target: () => ({ x: 800, y: 180 }),
+      ambient: () => Deck.ambient,
       onProgress: (t, T) => { tl.time(Math.max(0, Math.min(tl.duration(), t - T.ignite))); draw(); },
       onFinish: () => { const f = cb; cb = null; f && f(); },
     });
