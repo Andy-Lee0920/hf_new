@@ -13,8 +13,11 @@
 .scene-chain .ch-rev.big i { width: 22px; height: 22px; }
 .scene-chain .ch-rev.small { color: var(--y); }
 .scene-chain .ch-rev.small i { width: 9px; height: 9px; background: var(--y); }
-.scene-chain .ch-weak { border-color: rgba(255, 157, 0, .55); display: flex; flex-direction: column; justify-content: center; }
+/* 두 번째 클릭: 패널 */
+.scene-chain .ch-stage.hf { transform-origin: 50% 100%; }
+.scene-chain .ch-panel { box-sizing: border-box; background: rgba(12, 12, 16, .92); border: 1.5px solid rgba(255, 210, 30, .5); border-radius: 16px; box-shadow: 0 0 40px rgba(255, 210, 30, .12); visibility: hidden; }
+.scene-chain .ch-tie { background: rgba(255, 210, 30, .7); transform-origin: 50% 0; visibility: hidden; }
 .scene-chain .ch-weak .t { font-size: 15px; font-weight: 800; color: var(--o); letter-spacing: .06em; }
-.scene-chain .ch-weak .d { margin-top: 6px; font-size: 19px; font-weight: 700; line-height: 1.45; }
+.scene-chain .ch-weak .d { margin-top: 10px; font-size: 21px; font-weight: 700; line-height: 1.5; }
 .scene-chain .ch-ahead { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
 .scene-chain .ch-asset { display: flex; align-items: center; justify-content: center; padding: 0; border: 1.5px solid var(--y); border-radius: 10px; font-size: 18px; font-weight: 800; }
