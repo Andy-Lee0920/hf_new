@@ -2,7 +2,7 @@
    숫자·날짜는 여기 직접 쓰지 말고 '{{fact-id}}'로 content/facts.js를 참조한다.
    scene = src/scenes/에 등록된 장면 id. 1장(title)은 콜드 오픈(7초)으로 열린다(수정 금지).
    act: 0 오프닝 · 1~4 막 · 5 결론 (상단 막 표시줄). 문구 안의 <b class="y"> 등 짧은 HTML은 강조용이다.
-   seconds 합계 905 (목표 900±30). */
+   seconds 합계 925 (목표 900±30). */
 window.DECK = {
   title: "Hugging Face · 중립성의 역설",
   slides: [
@@ -24,7 +24,7 @@ window.DECK = {
       id: "thesis",
       scene: "thesis",
       act: 0,
-      seconds: 50,
+      seconds: 45,
       kicker: "결론부터",
       heading: "중립성의 역설",
       body: {
@@ -50,6 +50,47 @@ window.DECK = {
       },
       notes:
         "결론을 먼저 말합니다. 오늘의 모든 장은 이 한 문장을 설명하는 과정입니다.",
+    },
+
+    {
+      id: "intro",
+      scene: "intro",
+      act: 0,
+      seconds: 40,
+      kicker: "오프닝 · 기업 소개",
+      heading: "Hugging Face는 어떤 회사인가",
+      body: {
+        profile: [
+          ["설립", "{{hf-founded-year}} · 미국 뉴욕"],
+          ["창업자", "Clément Delangue (CEO) · Julien Chaumond · Thomas Wolf"],
+          ["출발", "10대를 위한 AI 챗봇 앱"],
+          ["지금", "오픈소스 AI 모델의 공용 저장소 — 'AI의 GitHub'"],
+        ],
+        timelineTitle: "걸어온 길",
+        /* [연도, 한 줄, 강조?] */
+        timeline: [
+          ["{{hf-founded-year}}", "챗봇 앱으로 창업"],
+          ["{{hf-lib-year}}", "오픈소스 라이브러리 공개 → 피벗", true],
+          ["{{series-d-year}}", "시리즈 D · 기업가치 {{series-d-valuation}}"],
+          ["{{deal-year}}", "NVIDIA 인수 발표 · {{deal-usd}}", true],
+        ],
+        productsTitle: "무엇을 하나",
+        /* [이름, 설명, 보조] */
+        products: [
+          ["Hub", "모델 · 데이터셋을 올리고 내려받는 저장소", "공개 모델 {{hub-models}}"],
+          ["오픈소스 라이브러리", "transformers · diffusers · datasets", "모델을 불러와 쓰는 사실상의 표준 도구"],
+          ["Spaces", "AI 데모 앱을 올려 바로 실행하는 공간", "누구나 브라우저에서 체험"],
+        ],
+        money: ["돈은 어떻게 버나", "대부분 무료 · 수익은 Pro 구독 · Enterprise Hub · 컴퓨트(추론 · GPU)"],
+        star: "Hugging Face",
+      },
+      takeaway:
+        "10대용 챗봇에서 오픈소스 AI의 공용 저장소로 — 누구나 쓰는 중립적 인프라가 됐다",
+      takeawayY: 744,
+      source:
+        "Hugging Face (회사 소개 · GitHub 저장소 이력) · Axios · Futurum Group (시리즈 D) · NVIDIA 인수 발표 (2026.9)",
+      notes:
+        "본론 전에 회사를 짧게 소개합니다. 2016년 뉴욕에서 프랑스 출신 창업자 세 명이 10대용 챗봇 앱으로 시작했고, 2018년 챗봇에 쓰던 기술을 오픈소스 라이브러리로 공개한 것이 전환점이 됐습니다. 지금은 모델과 데이터셋을 공유하는 Hub, 모델을 쓰는 표준 라이브러리 transformers, 데모 앱을 올리는 Spaces를 운영하는 'AI의 GitHub'입니다. 대부분 무료이고, 기업용 구독과 컴퓨트로 돈을 법니다.",
     },
 
     {
@@ -121,7 +162,7 @@ window.DECK = {
       },
       source: "Axios · Fortune · Futurum Group (시리즈 D 투자자 구성)",
       notes:
-        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 12장에서 이 그림이 다시 나온다.",
+        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 15장에서 이 그림이 다시 나온다.",
     },
 
     {
@@ -445,7 +486,7 @@ window.DECK = {
       id: "branches",
       scene: "branches",
       act: 4,
-      seconds: 70,
+      seconds: 60,
       kicker: "4막 · 중립성의 대가",
       heading: "중립성이 깨지는 네 갈래",
       titleTag: "가설",
@@ -483,7 +524,7 @@ window.DECK = {
       id: "precedents",
       scene: "precedents",
       act: 4,
-      seconds: 65,
+      seconds: 60,
       kicker: "4막 · 중립성의 대가",
       heading: "소유주를 따라간 오픈 플랫폼들",
       body: {
@@ -574,12 +615,12 @@ window.DECK = {
           "Qualcomm",
           "IBM",
           "Salesforce",
-        ] /* 4장의 궤도를 다시 부른다(수미상관) */,
+        ] /* 5장의 궤도를 다시 부른다(수미상관) */,
       },
       source:
         "European Commission IP/23/2705 (2023.5) · PC Gamer (2023.5, 독립 감독인) · Hugging Face Blog (2026.4, safetensors) · 세 가지 구조는 우리 조 제안",
       notes:
-        "수미상관: 1장의 점화가 다시 일어나고, 4장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립성을 지킵니다.",
+        "수미상관: 1장의 점화가 다시 일어나고, 5장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립성을 지킵니다.",
     },
 
     {

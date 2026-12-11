@@ -1,0 +1,23 @@
+/* 3장 · 기업 소개 */
+.scene-intro .iprof { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.scene-intro .iprof .row { display: grid; grid-template-columns: 76px 1fr; column-gap: 14px; align-items: baseline; }
+.scene-intro .iprof .k { font-size: 14px; font-weight: 800; color: var(--y); letter-spacing: .08em; }
+.scene-intro .iprof .v { font-size: 19px; font-weight: 600; line-height: 1.4; }
+
+.scene-intro .itime .ttl, .scene-intro .ihead { font-size: 14px; font-weight: 800; color: var(--y); letter-spacing: .08em; }
+.scene-intro .itime .line { position: absolute; left: 84px; width: 492px; top: 120px; height: 2px; background: var(--line); }
+.scene-intro .itime .line i { position: absolute; inset: 0; background: var(--y); transform-origin: 0 50%; opacity: .7; }
+.scene-intro .itime .ev { position: absolute; top: 111px; width: 140px; margin-left: -70px; text-align: center; }
+.scene-intro .itime .ev .dot { display: block; width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; background: #2c2c34; border: 2px solid var(--mute); box-sizing: border-box; }
+.scene-intro .itime .ev.hi .dot { background: var(--y); border-color: var(--y); box-shadow: 0 0 12px rgba(255, 210, 30, .6); }
+.scene-intro .itime .ev .yr { display: block; margin-top: 12px; font-size: 22px; font-weight: 800; }
+.scene-intro .itime .ev.hi .yr { color: var(--y); }
+.scene-intro .itime .ev .ed { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--mute); }
+
+.scene-intro .iprod { padding: 16px 24px; }
+.scene-intro .iprod .nm { font-size: 22px; font-weight: 800; }
+.scene-intro .iprod .d { margin-top: 2px; font-size: 18px; }
+.scene-intro .iprod .s { margin-top: 2px; font-size: 15px; color: var(--mute); }
+.scene-intro .imoney { display: flex; flex-direction: column; justify-content: center; gap: 4px; border-color: rgba(255, 210, 30, .45); }
+.scene-intro .imoney .k { font-size: 14px; font-weight: 800; color: var(--y); letter-spacing: .08em; }
+.scene-intro .imoney .v { font-size: 18px; font-weight: 600; }
