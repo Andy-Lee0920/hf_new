@@ -15,7 +15,8 @@ window.DECK = {
       body: {
         emoji: "🤗",
         subtitle: "모든 것을 끌어당기는 별 — 오픈소스 AI의 중심",
-        footer: "Digital & Platform Business · [발표자] · [날짜]",
+        footer:
+          "Digital & Platform Business · [4조 김규동 이준현] · [2026.12.13]",
       },
       notes: "",
     },
@@ -392,7 +393,8 @@ window.DECK = {
       },
       takeaway: "혼자 중립을 지키는 것보다, 파는 편이 나아졌다",
       takeawayY: 715,
-      source: "Futurum Group · Fortune (2026.9) · Yahoo Finance(Quartz, CNBC 인터뷰 인용, 2026.9) · 우리 조 해석(가설)",
+      source:
+        "Futurum Group · Fortune (2026.9) · Yahoo Finance(Quartz, CNBC 인터뷰 인용, 2026.9) · 우리 조 해석(가설)",
       notes: "",
     },
 
@@ -405,10 +407,15 @@ window.DECK = {
       heading: '약속은 말일 뿐 — <span class="y">중립은 구조로 지켜질까</span>',
       lens: "플랫폼 흡수",
       body: {
-        lensNote: "보완재 기업이 플랫폼을 사서, 이용을 자기 제품 쪽으로 묶는 것",
+        lensNote:
+          "보완재 기업이 플랫폼을 사서, 이용을 자기 제품 쪽으로 묶는 것",
         say: {
           label: "NVIDIA의 말 · 8-K · 블로그 ({{nv-pledge-date}})",
-          quotes: ["플랫폼 개방 유지", "멀티클라우드·멀티가속기 지원", "NVIDIA 컴퓨트 필수 아님"],
+          quotes: [
+            "플랫폼 개방 유지",
+            "멀티클라우드·멀티가속기 지원",
+            "NVIDIA 컴퓨트 필수 아님",
+          ],
         },
         doj: {
           title: "구조를 묻는 쪽 · 미 법무부 문의",
@@ -418,12 +425,16 @@ window.DECK = {
         keep: {
           label: "지킬 유인",
           big: "기울면 경쟁 칩사 · 모델사가 떠난다",
-          small: "NVIDIA가 {{deal-usd-ko}}를 주고 산 중립의 가치도 함께 사라진다",
+          small:
+            "NVIDIA가 {{deal-usd-ko}}를 주고 산 중립의 가치도 함께 사라진다",
         },
         tilt: {
           label: "기울 유인",
           num: "{{hf-rev-hours}}",
-          lines: ["HF 1년 매출({{cmp-hf-rev}})", "= NVIDIA 데이터센터 매출 {{hf-rev-hours-exact}}"],
+          lines: [
+            "HF 1년 매출({{cmp-hf-rev}})",
+            "= NVIDIA 데이터센터 매출 {{hf-rev-hours-exact}}",
+          ],
           small: "분기 {{nv-dc-q}} ÷ {{q-days}} ({{nv-q-label}})",
         },
         viz: {
