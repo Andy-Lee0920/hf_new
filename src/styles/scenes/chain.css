@@ -1,0 +1,20 @@
+/* 12장 · 왜 인수하려 했나 ① 가치사슬 */
+.scene-chain .ch-stage { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; }
+.scene-chain .ch-stage b { font-size: 21px; color: #d6d6dc; }
+.scene-chain .ch-stage small { margin-top: 2px; font-size: 15px; color: var(--mute); }
+.scene-chain .ch-stage.hf b { color: var(--y); }
+.scene-chain .ch-stage.hf small { color: #e9e0b4; }
+.scene-chain .ch-arr { text-align: center; font-size: 20px; color: var(--mute); }
+.scene-chain .ch-tag { text-align: center; font-size: 15px; font-weight: 800; letter-spacing: .03em; padding: 5px 0; border-radius: 8px; box-sizing: border-box; }
+.scene-chain .ch-tag.nv { color: var(--g); background: rgba(118, 185, 0, .1); }
+.scene-chain .ch-tag.hf { color: var(--o); background: rgba(255, 157, 0, .1); }
+.scene-chain .ch-rev { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; color: #d6d6dc; }
+.scene-chain .ch-rev i { display: block; border-radius: 50%; background: #d6d6dc; }
+.scene-chain .ch-rev.big i { width: 22px; height: 22px; }
+.scene-chain .ch-rev.small { color: var(--y); }
+.scene-chain .ch-rev.small i { width: 9px; height: 9px; background: var(--y); }
+.scene-chain .ch-weak { border-color: rgba(255, 157, 0, .55); display: flex; flex-direction: column; justify-content: center; }
+.scene-chain .ch-weak .t { font-size: 15px; font-weight: 800; color: var(--o); letter-spacing: .06em; }
+.scene-chain .ch-weak .d { margin-top: 6px; font-size: 19px; font-weight: 700; line-height: 1.45; }
+.scene-chain .ch-ahead { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
+.scene-chain .ch-asset { display: flex; align-items: center; justify-content: center; padding: 0; border: 1.5px solid var(--y); border-radius: 10px; font-size: 18px; font-weight: 800; }

@@ -2,7 +2,7 @@
    숫자·날짜는 여기 직접 쓰지 말고 '{{fact-id}}'로 content/facts.js를 참조한다.
    scene = src/scenes/에 등록된 장면 id. 1장(title)은 콜드 오픈(7초)으로 열린다(수정 금지).
    act: 0 오프닝 · 1~4 막 · 5 결론 (상단 막 표시줄). 문구 안의 <b class="y"> 등 짧은 HTML은 강조용이다.
-   seconds 합계 930 (목표 900±30). */
+   seconds 합계 950 (목표 900±30). */
 window.DECK = {
   title: "Hugging Face · 중립성의 역설",
   slides: [
@@ -178,7 +178,7 @@ window.DECK = {
       },
       source: "Axios · Fortune · Futurum Group (시리즈 D 투자자 구성)",
       notes:
-        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 20장에서 이 그림이 다시 나온다.",
+        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 21장에서 이 그림이 다시 나온다.",
     },
 
     {
@@ -335,12 +335,54 @@ window.DECK = {
     },
 
     {
+      id: "chain",
+      scene: "chain",
+      act: 3,
+      seconds: 55,
+      kicker: "3막 · 중립성의 가격 · ① 가치사슬",
+      heading: "왜 NVIDIA는 Hugging Face를 인수하려 했나",
+      lens: "가치사슬",
+      body: {
+        /* AI 가치사슬 5단계(왼쪽 → 오른쪽): [단계, 보조, NVIDIA의 자리(nv = GPU가 일하는 강점 | hf = HF가 쥔 빈자리), 수익(big | small | null)] */
+        stages: [
+          ["칩 · 클라우드", "", "nv", "big"],
+          ["모델 학습", "", "nv", null],
+          ["모델 유통", "HF Hub", "hf", "small"],
+          ["개발 도구", "transformers", "hf", "small"],
+          ["추론 · 배포", "", "nv", "big"],
+        ],
+        tags: { nv: "NVIDIA GPU · 강점", hf: "NVIDIA의 빈자리" },
+        rev: { big: "수익 큼", small: "수익 작음" },
+        weak: {
+          title: "NVIDIA의 약점",
+          text: "어떤 모델을 어떤 칩에서 돌릴지는 유통 · 도구 단계에서 정해진다 — NVIDIA는 이 길목을 쥐지 못했다",
+        },
+        assetsTitle: "HF가 가진 것",
+        assetsTag: "우리 조 분석",
+        /* [자산, 붙을 단계(0부터)] */
+        assets: [
+          ["모델 유통 채널", 2],
+          ["수요 데이터", 2],
+          ["표준 라이브러리", 3],
+          ["개발자 접점", 3],
+        ],
+        star: "Hugging Face",
+        planet: "NVIDIA",
+      },
+      takeaway: "NVIDIA가 원한 것은 기본값이 정해지는 길목 — 그 길목을 HF가 쥐고 있었다",
+      takeawayY: 600,
+      source: "가치사슬 · 수익 크기 · NVIDIA의 강점과 약점은 우리 조 분석",
+      notes:
+        "왜 NVIDIA가 HF를 원했는지 가치사슬로 보겠습니다. 칩과 클라우드, 모델 학습, 그리고 마지막 추론까지 모두 NVIDIA GPU 위에서 돌아갑니다. 사슬의 양 끝에서 가장 큰 돈을 버는 게 NVIDIA입니다. 그런데 가운데, 모델이 유통되고 개발자가 도구로 불러오는 단계는 NVIDIA가 쥐지 못했습니다. 바로 여기서 어떤 모델을 어떤 칩에서 돌릴지 기본값이 정해집니다. 그 자리를 HF가 유통 채널, 수요 데이터, 표준 라이브러리, 개발자 접점으로 쥐고 있었습니다. 다음 장에서 왜 하필 지금 이 길목이 급해졌는지 시장 현황으로 보겠습니다.",
+    },
+
+    {
       id: "positioning",
       scene: "positioning",
       act: 3,
-      seconds: 65,
-      kicker: "3막 · 중립성의 가격",
-      heading: "왜 NVIDIA는 Hugging Face를 인수하려 하나",
+      seconds: 60,
+      kicker: "3막 · 중립성의 가격 · ② 시장 현황",
+      heading: "왜 NVIDIA는 Hugging Face를 인수하려 했나",
       lens: "멀티호밍",
       body: {
         axes: {
@@ -387,7 +429,7 @@ window.DECK = {
       id: "price",
       scene: "price",
       act: 3,
-      seconds: 70,
+      seconds: 40,
       kicker: "3막 · 중립성의 가격",
       heading: "{{deal-usd-ko}}는 무엇의 값인가",
       body: {
@@ -399,33 +441,19 @@ window.DECK = {
         ],
         splitText:
           "주주 지급 {{deal-payout}} + 직원 리텐션 최대 {{deal-retention}}",
-        multiple: "추정 매출의 {{deal-rev-multiple}} (추정)",
-        gets: "AI 가치사슬에서 NVIDIA가 손에 넣는 것",
-        tag: "우리 조 분석",
-        revHead: "수익",
-        rev: { big: "큼", small: "작음" },
-        /* 위 → 아래 = 가치사슬 순서. [단계, HF 자산?, 수익 big | small | null(표시 안 함)] */
-        chain: [
-          ["칩 · 클라우드", "", "big"],
-          ["모델 학습", "", null],
-          ["모델 유통", "HF Hub", "small"],
-          ["개발 도구", "transformers", "small"],
-          ["추론 · 배포", "", "big"],
-        ],
-        /* [카드, 단계 위치(0부터, 3.5 = 4·5번째 단계 사이)] */
-        cards: [
-          ["모델 유통 채널", 2],
-          ["수요 데이터", 2],
-          ["표준 라이브러리", 3],
-          ["개발자 접점", 3.5],
-        ],
-        last: "NVIDIA가 사는 것은 기본값이 정해지는 길목",
+        /* 오른쪽 카드: 매출 대비 배수 → 무엇의 값인가(12장의 가치사슬을 다시 받는다) */
+        verdict: {
+          pre: "추정 매출 대비",
+          big: "{{deal-rev-multiple}}",
+          note: "(추정)",
+          lines: ["매출로는 설명되지 않는 가격", "NVIDIA가 사는 것은 기본값이 정해지는 길목"],
+        },
         star: "Hugging Face",
         planet: "NVIDIA",
       },
       source:
-        "NVIDIA SEC Form 8-K (2026.9.2) · Fortune (2026.9, NVIDIA 블로그의 총액 인용) · 가치사슬과 수익 크기는 우리 조 분석 · 매출 배수는 Sacra 등 추정치 기반 · 환율 1,400원/달러 가정",
-      notes: "",
+        "NVIDIA SEC Form 8-K (2026.9.2) · Fortune (2026.9, NVIDIA 블로그의 총액 인용) · 매출 배수는 Sacra 등 추정치 기반 · 환율 1,400원/달러 가정",
+      notes: "인수 금액은 129억 3천만 달러, 약 18조 원입니다. 대부분은 주주에게, 최대 10억 달러는 인재를 붙잡는 리텐션에 쓰입니다. 추정 매출의 약 86배로, 매출로는 설명되지 않는 가격입니다. 앞에서 본 것처럼 NVIDIA가 산 것은 매출이 아니라 기본값이 정해지는 길목입니다.",
     },
 
     {
