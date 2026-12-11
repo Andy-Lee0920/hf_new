@@ -15,8 +15,7 @@ window.DECK = {
       body: {
         emoji: "🤗",
         subtitle: "모든 것을 끌어당기는 별 — 오픈소스 AI의 중심",
-        footer:
-          "Digital & Platform Business · [4조 김규동 이준현] · [2026.12.13]",
+        footer: "디지털과 플랫폼 비즈니스 · [4조 김규동 이준현] · [2026.12.12]",
       },
       notes: "",
     },
