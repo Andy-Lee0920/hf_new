@@ -2,7 +2,7 @@
    숫자·날짜는 여기 직접 쓰지 말고 '{{fact-id}}'로 content/facts.js를 참조한다.
    scene = src/scenes/에 등록된 장면 id. 1장(title)은 콜드 오픈(7초)으로 열린다(수정 금지).
    act: 0 오프닝 · 1~4 막 · 5 결론 (상단 막 표시줄). 문구 안의 <b class="y"> 등 짧은 HTML은 강조용이다.
-   seconds 합계 925 (목표 900±30). */
+   seconds 합계 930 (목표 900±30). */
 window.DECK = {
   title: "Hugging Face · 중립성의 역설",
   slides: [
@@ -24,7 +24,7 @@ window.DECK = {
       id: "thesis",
       scene: "thesis",
       act: 0,
-      seconds: 45,
+      seconds: 40,
       kicker: "결론부터",
       heading: "중립성의 역설",
       body: {
@@ -100,6 +100,16 @@ window.DECK = {
     },
 
     {
+      id: "act1",
+      scene: "divider",
+      act: 1,
+      seconds: 6,
+      heading: "중립성으로 이겼다",
+      body: { no: "1막", sub: "누구 편도 아니어서 모두가 모였다" },
+      notes: "1막입니다. 먼저 HF가 어떻게 모두가 모이는 곳이 됐는지 보겠습니다.",
+    },
+
+    {
       id: "hub",
       scene: "hub",
       act: 1,
@@ -168,14 +178,24 @@ window.DECK = {
       },
       source: "Axios · Fortune · Futurum Group (시리즈 D 투자자 구성)",
       notes:
-        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 15장에서 이 그림이 다시 나온다.",
+        "지분 구조 자체가 중립성의 증명. NVIDIA는 여럿 중 하나였다. 20장에서 이 그림이 다시 나온다.",
+    },
+
+    {
+      id: "act2",
+      scene: "divider",
+      act: 2,
+      seconds: 6,
+      heading: "중립성은 돈이 되지 않았다",
+      body: { no: "2막", sub: "가치는 만들고, 수익은 남이 가져갔다" },
+      notes: "2막입니다. 그런데 그 중립성은 돈이 되지 않았습니다.",
     },
 
     {
       id: "revenue",
       scene: "revenue",
       act: 2,
-      seconds: 70,
+      seconds: 65,
       kicker: "2막 · 중립성의 비용 · Q1",
       heading: "중립적 중개자는 큰돈을 벌지 못한다",
       lens: "개방 vs 통제 트레이드오프",
@@ -305,10 +325,20 @@ window.DECK = {
     },
 
     {
+      id: "act3",
+      scene: "divider",
+      act: 3,
+      seconds: 6,
+      heading: "그 중립성이 NVIDIA에게 가장 비쌌다",
+      body: { no: "3막", sub: "CUDA를 떠나는 시장에서 남은 마지막 길목" },
+      notes: "3막입니다. 역설적으로 그 중립성이 NVIDIA에게는 가장 비싼 자산이었습니다.",
+    },
+
+    {
       id: "positioning",
       scene: "positioning",
       act: 3,
-      seconds: 70,
+      seconds: 65,
       kicker: "3막 · 중립성의 가격",
       heading: "왜 NVIDIA는 Hugging Face를 인수하려 하나",
       lens: "멀티호밍",
@@ -444,10 +474,20 @@ window.DECK = {
     },
 
     {
+      id: "act4",
+      scene: "divider",
+      act: 4,
+      seconds: 6,
+      heading: "대가는 중립성 그 자체",
+      body: { no: "4막", sub: "약속은 문서에, 유인은 구조에" },
+      notes: "4막입니다. 인수의 대가는 중립성 그 자체일 수 있습니다.",
+    },
+
+    {
       id: "tidal",
       scene: "tidal",
       act: 4,
-      seconds: 70,
+      seconds: 65,
       kicker: "4막 · 중립성의 대가",
       heading: '약속은 말일 뿐 — <span class="y">중립성은 구조로 지켜질까</span>',
       lens: "플랫폼 흡수",
@@ -571,10 +611,20 @@ window.DECK = {
     },
 
     {
+      id: "act5",
+      scene: "divider",
+      act: 5,
+      seconds: 6,
+      heading: "어떻게 지킬 것인가",
+      body: { no: "결론", sub: "약속이 아니라, 구조로" },
+      notes: "이제 결론입니다. 중립성을 어떻게 지킬 수 있을지 저희 조의 제언입니다.",
+    },
+
+    {
       id: "conditions",
       scene: "conditions",
       act: 5,
-      seconds: 70,
+      seconds: 65,
       kicker: "결론 · 제언",
       heading: "중립성을 지키는 세 가지 구조",
       titleTag: "우리 조 제언",
@@ -621,12 +671,12 @@ window.DECK = {
           "Qualcomm",
           "IBM",
           "Salesforce",
-        ] /* 5장의 궤도를 다시 부른다(수미상관) */,
+        ] /* 6장의 궤도를 다시 부른다(수미상관) */,
       },
       source:
         "European Commission IP/23/2705 (2023.5) · PC Gamer (2023.5, 독립 감독인) · Hugging Face Blog (2026.4, safetensors) · 세 가지 구조는 우리 조 제안",
       notes:
-        "수미상관: 1장의 점화가 다시 일어나고, 5장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립성을 지킵니다.",
+        "수미상관: 1장의 점화가 다시 일어나고, 6장의 궤도가 돌아옵니다. 늘어났던 별이 다시 둥글게 — 구조가 중립성을 지킵니다.",
     },
 
     {
