@@ -97,7 +97,10 @@ Scenes.register('revenue', {
     /* ---------- timeline ---------- */
     const tl = gsap.timeline({ paused: true });
     /* step labels are markers only (rule 2: the engine never stops on them) */
-    tl.addLabel('step1', 0); tl.addLabel('step2', 1.3); tl.addLabel('step3', 1.5); tl.addLabel('step4', 4.2);
+    /* 2026-12-12 user request: the quote card and the graph wait for a click (stop 'more' after the table).
+       LAG pushes everything after the table back so the stop falls cleanly between ① and ②. */
+    const LAG = .3;
+    tl.addLabel('step1', 0); tl.addLabel('more', 1.55); tl.addLabel('step2', LAG + 1.3); tl.addLabel('step3', LAG + 1.5); tl.addLabel('step4', LAG + 4.2);
 
     /* ① table */
     Kit.rise(tl, table, 0, { d: .5 });
@@ -108,31 +111,31 @@ Scenes.register('revenue', {
     tl.fromTo(perVals, { scale: .6 }, { scale: 1, duration: .45, ease: 'back.out(2.4)', stagger: .08 }, .95);
 
     /* ② quote */
-    Kit.rise(tl, quote, 1.3, { d: .55 });
-    Kit.rise(tl, qturn, 1.8, { d: .5, y: 10 });
+    Kit.rise(tl, quote, LAG + 1.3, { d: .55 });
+    Kit.rise(tl, qturn, LAG + 1.8, { d: .5, y: 10 });
 
     /* ③ graph */
-    Kit.rise(tl, graph, 1.5, { d: .55 });
-    Kit.rise(tl, [gtitle, gsub], 1.6, { d: .45, y: 8, stagger: .08 });
-    tl.fromTo(s$('.ay'), { attr: { y2: OY } }, { attr: { y2: 40 }, duration: .4, ease: 'power2.out' }, 1.8);
-    tl.fromTo(s$('.ax'), { attr: { x2: OX } }, { attr: { x2: 480 }, duration: .4, ease: 'power2.out' }, 1.8);
-    tl.fromTo([s$('.ayh'), s$('.axh'), s$('.ylab'), s$('.xlab')], { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 2.1);
-    tl.fromTo(s$('.curve'), { attr: { 'stroke-dashoffset': curveL } }, { attr: { 'stroke-dashoffset': 0 }, duration: .8, ease: 'power1.inOut' }, 2.0);
-    tl.fromTo(s$('.ltop'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 2.0);
-    tl.fromTo(s$('.lmid'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 2.35);
-    tl.fromTo(s$('.lend'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 2.65);
-    tl.fromTo([s$('.opt'), s$('.optlab')], { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, 2.8);
-    tl.fromTo(s$('.hfbar'), { attr: { width: 0 } }, { attr: { width: +f1(hfW) }, duration: .6, ease: 'power2.out' }, 3.1);
-    tl.fromTo(s$('.hflab'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, 3.5);
+    Kit.rise(tl, graph, LAG + 1.5, { d: .55 });
+    Kit.rise(tl, [gtitle, gsub], LAG + 1.6, { d: .45, y: 8, stagger: .08 });
+    tl.fromTo(s$('.ay'), { attr: { y2: OY } }, { attr: { y2: 40 }, duration: .4, ease: 'power2.out' }, LAG + 1.8);
+    tl.fromTo(s$('.ax'), { attr: { x2: OX } }, { attr: { x2: 480 }, duration: .4, ease: 'power2.out' }, LAG + 1.8);
+    tl.fromTo([s$('.ayh'), s$('.axh'), s$('.ylab'), s$('.xlab')], { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, LAG + 2.1);
+    tl.fromTo(s$('.curve'), { attr: { 'stroke-dashoffset': curveL } }, { attr: { 'stroke-dashoffset': 0 }, duration: .8, ease: 'power1.inOut' }, LAG + 2.0);
+    tl.fromTo(s$('.ltop'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, LAG + 2.0);
+    tl.fromTo(s$('.lmid'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, LAG + 2.35);
+    tl.fromTo(s$('.lend'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, LAG + 2.65);
+    tl.fromTo([s$('.opt'), s$('.optlab')], { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, LAG + 2.8);
+    tl.fromTo(s$('.hfbar'), { attr: { width: 0 } }, { attr: { width: +f1(hfW) }, duration: .6, ease: 'power2.out' }, LAG + 3.1);
+    tl.fromTo(s$('.hflab'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 }, LAG + 3.5);
     /* HF dot (.ring + .ringglow) is static: visible from ready, sits over the canvas hero actor */
-    tl.fromTo(s$('.dock'), { attr: { 'stroke-dashoffset': dockL } }, { attr: { 'stroke-dashoffset': 0 }, duration: .6, ease: 'power1.inOut' }, 3.7);
-    tl.fromTo(s$('.dockh'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, 4.25);
-    tl.fromTo(s$('.docklab'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .35 }, 3.95);
+    tl.fromTo(s$('.dock'), { attr: { 'stroke-dashoffset': dockL } }, { attr: { 'stroke-dashoffset': 0 }, duration: .6, ease: 'power1.inOut' }, LAG + 3.7);
+    tl.fromTo(s$('.dockh'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .15 }, LAG + 4.25);
+    tl.fromTo(s$('.docklab'), { autoAlpha: 0 }, { autoAlpha: 1, duration: .35 }, LAG + 3.95);
 
     /* ④ takeaway */
-    if (F.takeaway) Kit.rise(tl, F.takeaway, 4.2, { d: .6 });
+    if (F.takeaway) Kit.rise(tl, F.takeaway, LAG + 4.2, { d: .6 });
 
-    return { tl, els: { ...F, table, quote, graph },
+    return { tl, stops: ['more'], els: { ...F, table, quote, graph },
       draw(g) { Cosmos.hero(g, HX, HY, 10, { n: 220, bright: .9 }); } };
   },
 });

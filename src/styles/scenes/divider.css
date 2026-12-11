@@ -1,0 +1,7 @@
+/* 간지 · 막 시작 */
+.scene-divider .title { display: none; }
+.scene-divider .dv-no, .scene-divider .dv-head, .scene-divider .dv-sub { text-align: center; }
+.scene-divider .dv-no { font-size: 22px; font-weight: 800; color: var(--y); letter-spacing: .3em; }
+.scene-divider .dv-head { font-size: 64px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+.scene-divider .dv-sub { font-size: 24px; color: var(--mute); }
+.scene-divider .dv-rule { background: var(--y); transform-origin: 50% 50%; opacity: .8; }

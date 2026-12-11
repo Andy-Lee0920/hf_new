@@ -36,6 +36,11 @@ window.FACTS = (() => {
   add('hf-approach-when', '2026년 여름', '들랑그 CEO가 젠슨 황에게 거래 가능성을 먼저 타진한 시점', '2026-09-03', YF, { ...OK, note: '들랑그 본인이 CNBC에 밝힌 내용을 기사가 인용(“over the summer”)' });
   add('hf-ceo-needs', '더 많은 자원 · 규모 · 가시성이 필요했다', '들랑그 CEO 발언: “it needed more, more resources, more scale, more visibility”', '2026-09-03', YF, { ...OK, note: 'CNBC 인터뷰 인용, 우리말 번역' });
 
+  /* 기업 소개 (3장) */
+  const HFA = S('Hugging Face', '회사 소개 · GitHub 저장소 이력', '');
+  add('hf-founded-year', '2016', 'Hugging Face 설립 연도(뉴욕, 10대용 챗봇 앱으로 출발)', '2016', HFA);
+  add('hf-lib-year', '2018', '오픈소스 NLP 라이브러리 첫 공개 연도(pytorch-pretrained-bert, 현 transformers)', '2018-11', HFA);
+
   /* Hub 규모 */
   const NVA = S('NVIDIA', 'Hugging Face 인수 발표', '2026-09');
   add('hub-models', '300만+', 'Hub 공개 모델 수', '2026-09', NVA);
