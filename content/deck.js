@@ -243,7 +243,7 @@ window.DECK = {
           turn: 'HF는 구글처럼 개방했다. <b class="y">그러나 개방한 것 위에서 돈을 벌 사업이 없었다</b>',
         },
         graph: {
-          title: "보상 = 산업에 더한 가치 × 내 몫",
+          title: "보상(Reward) = 산업에 더한 가치 × 내 몫",
           sub: "Shapiro &amp; Varian (1999) · Week 11 Platform Strategies",
           yAxis: "내 몫",
           xAxis: "산업에 더한 가치 →",
