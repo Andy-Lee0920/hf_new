@@ -31,7 +31,7 @@ Scenes.register('title', {
       g.setTransform(rs, 0, 0, rs, 0, 0); g.clearRect(0, 0, 1600, 900);
       const { e1, e2, e3, e4 } = st;
       txt(ctx.text(B.emoji), 800, 470 - (1 - e1) * 20, { size: 104, alpha: e1 });
-      txt(ctx.text(slide.heading), 800, 585 - (1 - e2) * 16, { size: 96, weight: 800, alpha: e2 });
+      txt(ctx.text(slide.heading), 800, 585 - (1 - e2) * 16, { size: 96, weight: 800, alpha: e2, color: ctx.text(slide.heading).includes('Hugging Face') ? '#FFD21E' : '#fff' });   /* HF name is yellow everywhere */
       txt(ctx.text(B.subtitle), 800, 640, { size: 28, weight: 600, color: '#FFD21E', alpha: e3 });
       txt(ctx.text(B.footer), 800, 690, { size: 17, color: '#7c7c84', alpha: e4 });
     }

@@ -222,9 +222,10 @@ window.Cosmos = (() => {
   function text(c, s, x, y, o = {}) {
     const a = o.alpha ?? 1; if (a <= 0 || !s) return;
     c.save(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = a;
-    c.fillStyle = o.color || '#8E8E96'; c.font = `${o.weight || 600} ${o.size || 15}px ${FONT}`;
+    const col = o.color || (String(s).includes('Hugging Face') ? '#FFD21E' : '#8E8E96');   /* HF name is yellow everywhere */
+    c.fillStyle = col; c.font = `${o.weight || 600} ${o.size || 15}px ${FONT}`;
     c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
-    if (o.plate) { const w = c.measureText(s).width + 16, h = (o.size || 15) + 10; c.fillStyle = 'rgba(5,5,7,.6)'; c.fillRect(x - (o.align === 'left' ? 8 : o.align === 'right' ? w - 8 : w / 2), y - h / 2, w, h); c.fillStyle = o.color || '#8E8E96'; }
+    if (o.plate) { const w = c.measureText(s).width + 16, h = (o.size || 15) + 10; c.fillStyle = 'rgba(5,5,7,.6)'; c.fillRect(x - (o.align === 'left' ? 8 : o.align === 'right' ? w - 8 : w / 2), y - h / 2, w, h); c.fillStyle = col; }
     c.fillText(s, x, y); c.restore();
   }
 

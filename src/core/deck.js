@@ -68,6 +68,7 @@ window.Deck = (() => {
       } else {
         const ctx = { index: i, count: D.slides.length, fact: Facts.get, text: Facts.text, stage: Stage };
         const r = await def.build(root, s, ctx);
+        markHF(root);
         if (r.tl && window.Motion && Motion.apply) Motion.apply(s.scene, r.tl, r.els || {}, ctx);   /* animator's entrances / emphasis */
         ctl = r.ctl ? wrapOneShot(r.ctl) : wrapTl(r.tl || gsap.timeline({ paused: true }), r.stops);
         if (r.draw) ctl.draw = r.draw;
@@ -76,6 +77,21 @@ window.Deck = (() => {
       slides.push({ def, root, ctl, data: s });
     }
     Facts.report();
+  }
+
+  /* every "Hugging Face" on a slide is yellow (2026-12-12 사용자 요청), except the source line and page footer */
+  function markHF(root) {
+    const skip = n => n.parentElement.closest('.source, .pageno, .y, script, style');
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.includes('Hugging Face') && !skip(n) ? 1 : 2 });
+    const hits = []; while (w.nextNode()) hits.push(w.currentNode);
+    for (const n of hits) {
+      const f = document.createDocumentFragment();
+      n.data.split('Hugging Face').forEach((part, i) => {
+        if (i) f.appendChild(Util.el('span', 'y hf', 'Hugging Face'));
+        if (part) f.appendChild(document.createTextNode(part));
+      });
+      n.replaceWith(f);
+    }
   }
 
   function setHash() { history.replaceState(null, '', `#s=${cur + 1}${pos ? `&p=${pos}` : ''}`); updateNotes(); }

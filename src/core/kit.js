@@ -28,7 +28,7 @@ window.Kit = (() => {
       root.appendChild(els.actbar);
     }
     if (slide.kicker) root.appendChild(els.kicker = el('div', 'kicker', T(slide.kicker)));
-    els.title = el('h1', 'title', T(slide.heading) + (slide.titleTag ? ` <span class="tag hyp">${T(slide.titleTag)}</span>` : ''));
+    els.title = el('h1', 'title', `<span class="tt">${T(slide.heading)}</span>` + (slide.titleTag ? ` <span class="tag hyp">${T(slide.titleTag)}</span>` : ''));
     root.appendChild(els.title);
     if (slide.lens) root.appendChild(els.lens = el('div', 'lens', '수업 렌즈 · ' + T(slide.lens)));
     if (slide.source) root.appendChild(els.source = el('div', 'source', '출처: ' + T(slide.source)));
