@@ -667,33 +667,33 @@ window.DECK = {
       heading: "중립성을 지키는 세 가지 구조",
       titleTag: "우리 조 제언",
       body: {
-        /* [번호 · 이름, 제목, [항목], 작은 글씨?] */
+        /* [번호 · 이름, 제목, [요점(<b>=노란 강조)], 작은 글씨?] — 처음엔 제목만, 카드를 클릭하면 요점이 펼쳐진다 */
         cards: [
           [
             "01 · 강제",
             "구속력 있는 독립 감독",
             [
-              "승인 조건: 멀티칩 지원 · 기본값 비차별 (예: {{ms-atvi-term}})",
-              "외부 감독인이 이행 확인",
+              "승인 조건: <b>멀티칩 · 기본값 비차별</b>",
+              "<b>{{ms-atvi-term}}</b> 구속 · <b>외부 감독인</b>이 확인",
             ],
-            "선례: MS–Activision, EU {{ms-atvi-term}} 조건부 승인 ({{ms-atvi-year}})",
+            "선례: MS–Activision, EU 조건부 승인 ({{ms-atvi-year}})",
           ],
           [
             "02 · 확인",
             "중립성 지표 공개",
             [
-              "분기별 공개: 기본값 변경 이력 · 칩별 지원 범위",
-              "인수 전 수치를 기준선으로 비교",
+              "<b>분기마다</b> 기본값 변경 · 칩별 지원 공개",
+              "기준선 = <b>인수 전 수치</b>",
             ],
           ],
           [
             "03 · 공동 운영",
             "경쟁사와 함께 운영하는 표준",
             [
-              "transformers를 중립 재단으로",
-              "기본값 변경 사전 공개 · 이의 제기권",
+              "transformers → <b>중립 재단</b>",
+              "기본값 변경은 <b>사전 공개 · 이의 제기</b>",
             ],
-            "safetensors는 {{safetensors-date}} PyTorch Foundation 합류",
+            "선례: safetensors, {{safetensors-date}} PyTorch Foundation 합류",
           ],
         ],
         orbitLine: "지분은 넘어가도, 기술 주권은 함께",

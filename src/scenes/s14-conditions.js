@@ -10,8 +10,24 @@
 Scenes.register('conditions', {
   build(root, slide, ctx) {
     const B = slide.body, T = s => ctx.text(s), F = Kit.frame(root, slide, ctx), box = (...a) => Kit.box(root, ...a);
+    /* 2026-12-12 사용자 요청: 처음엔 카드 3장(번호·제목)만, 카드를 클릭하면 요점이 펼쳐진다(다시 클릭하면 접힘).
+       카드 클릭은 data-click이라 다음 장으로 넘어가지 않는다. 접힌 카드는 펼친 자리(450–656)의 가운데에 놓인다. */
+    const CY = 450, H1 = 206, H0 = 112, CY0 = CY + (H1 - H0) / 2;
     const cards = B.cards.map(([n, t, d, s], i) => box('card ccard',
-      `<div class="n">${T(n)}</div><div class="t">${T(t)}</div><ul>${d.map(x => `<li>${T(x)}</li>`).join('')}</ul>${s ? `<div class="s">${T(s)}</div>` : ''}`, 80 + i * 488, 450, 464, 206));
+      `<i class="pm"></i><div class="n">${T(n)}</div><div class="t">${T(t)}</div>`
+      + `<div class="more"><ul>${d.map(x => `<li>${T(x)}</li>`).join('')}</ul>${s ? `<div class="s">${T(s)}</div>` : ''}</div>`, 80 + i * 488, CY0, 464, H0));
+    cards.forEach(c => {
+      const more = c.querySelector('.more'), lis = more.querySelectorAll('li, .s');
+      c.dataset.click = '1';
+      c.addEventListener('click', () => {
+        const open = c.classList.toggle('open');
+        gsap.to(c, { top: open ? CY : CY0, height: open ? H1 : H0, duration: .4, ease: 'power2.out', overwrite: 'auto' });
+        if (open) {
+          gsap.set(more, { autoAlpha: 1 });
+          gsap.fromTo(lis, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out', stagger: .1, delay: .15, overwrite: 'auto' });
+        } else gsap.to(more, { autoAlpha: 0, duration: .15, overwrite: 'auto' });
+      });
+    });
     const oline = box('oline', T(B.orbitLine), 0, 400, 1600);
     const ans = box('ans', T(B.answers), 0, 684, 1600), last = box('lastline', `<span>${T(B.last)}</span>`, 0, 730, 1600);
     const qs = [...ans.querySelectorAll('b')], shine = last.querySelector('span');
