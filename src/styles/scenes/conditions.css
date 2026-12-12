@@ -1,9 +1,16 @@
 /* 14장 · 세 가지 구조 */
-.scene-conditions .ccard { border: 1.5px solid var(--y); }
+.scene-conditions .ccard { border: 1.5px solid var(--y); overflow: hidden; cursor: pointer; transition: background .2s; }
+.scene-conditions .ccard:hover { background: #1a1a10; }
+.scene-conditions .ccard .pm { position: absolute; right: 20px; top: 20px; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255, 210, 30, .6); transition: transform .3s; }
+.scene-conditions .ccard .pm::before, .scene-conditions .ccard .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--y); }
+.scene-conditions .ccard .pm::after { transform: rotate(90deg); }
+.scene-conditions .ccard.open .pm { transform: rotate(45deg); }
+.scene-conditions .ccard .more { visibility: hidden; opacity: 0; }
 .scene-conditions .ccard .n { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; }
 .scene-conditions .ccard .t { margin-top: 4px; font-size: 25px; font-weight: 800; line-height: 1.35; }
 .scene-conditions .ccard ul { margin: 8px 0 0; padding: 0; list-style: none; }
-.scene-conditions .ccard li { position: relative; padding-left: 14px; font-size: 18px; line-height: 1.55; color: #d6d6dc; letter-spacing: -.01em; }
+.scene-conditions .ccard li { position: relative; padding-left: 14px; font-size: 20px; line-height: 1.6; color: #d6d6dc; letter-spacing: -.01em; }
+.scene-conditions .ccard li b { color: var(--y); font-weight: 800; }
 .scene-conditions .ccard li::before { content: ''; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--y); }
 .scene-conditions .ccard .s { position: absolute; left: 24px; bottom: 16px; font-size: 14px; color: var(--mute); }
 .scene-conditions .oline { text-align: center; font-size: 21px; font-weight: 700; color: var(--y); text-shadow: 0 0 6px #050507, 0 0 12px #050507; }
