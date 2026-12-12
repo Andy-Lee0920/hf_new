@@ -1,4 +1,4 @@
-/* 12장 · 네 갈래 */
+/* 18장 · 세 갈래 */
 .scene-branches .brow { display: grid; grid-template-columns: 64px 1fr 500px; align-items: center; column-gap: 18px; padding: 0 28px; }
 .scene-branches .cb { width: 30px; height: 30px; border: 2px solid var(--y); border-radius: 7px; }
 .scene-branches .cb svg { width: 30px; height: 30px; display: block; }
