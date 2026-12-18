@@ -1,0 +1,35 @@
+/* 22–23장 · HF 자체 전략 ① 계층 분리 ② 보조금 재설계 */
+.scene-layersplit b, .scene-subsidy b { color: var(--y); font-weight: 800; }
+.scene-layersplit .sp-lead, .scene-subsidy .sp-lead { font-size: 20px; color: #d6d6dc; }
+
+/* ① 계층 분리 */
+.scene-layersplit .sp-layer { box-sizing: border-box; padding: 18px 26px; border-radius: 14px; display: flex; flex-direction: column; }
+.scene-layersplit .sp-layer.hf { border: 1.5px solid var(--y); background: rgba(255, 210, 30, .06); }
+.scene-layersplit .sp-layer.nv { border: 1.5px solid var(--g); background: rgba(118, 185, 0, .07); }
+.scene-layersplit .sp-layer .top { display: flex; align-items: center; justify-content: space-between; }
+.scene-layersplit .sp-layer .top b { color: #fff; font-size: 25px; }
+.scene-layersplit .sp-layer .tag2 { padding: 6px 14px; border-radius: 8px; font-size: 17px; font-weight: 800; }
+.scene-layersplit .sp-layer.hf .tag2 { color: var(--y); background: rgba(255, 210, 30, .13); }
+.scene-layersplit .sp-layer.nv .tag2 { color: var(--g); background: rgba(118, 185, 0, .15); }
+.scene-layersplit .sp-layer .d { margin-top: 4px; font-size: 17px; color: var(--mute); }
+.scene-layersplit .sp-layer .gain { margin-top: auto; font-size: 19px; color: #d6d6dc; }
+.scene-layersplit .sp-layer.nv .gain b { color: var(--g); }
+.scene-layersplit .sp-cut { background: repeating-linear-gradient(90deg, #8E8E96 0 8px, transparent 8px 14px); transform-origin: 0 50%; }
+.scene-layersplit .sp-why { border: 1.5px solid rgba(255, 210, 30, .5); padding: 26px 28px; }
+.scene-layersplit .sp-why .wt { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; }
+.scene-layersplit .sp-why .wi { display: flex; gap: 14px; margin-top: 22px; font-size: 19px; line-height: 1.5; color: #d6d6dc; }
+.scene-layersplit .sp-why .wi em { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--y); color: var(--y); font-style: normal; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.scene-layersplit .sp-lensrow, .scene-subsidy .sp-lensrow { display: flex; align-items: center; gap: 18px; }
+.scene-layersplit .sp-lensrow .lens, .scene-subsidy .sp-lensrow .lens { position: static; }
+.scene-layersplit .sp-lensrow .ln { font-size: 18px; color: #d6d6dc; }
+
+/* ② 보조금 재설계 */
+.scene-subsidy .sb-row { box-sizing: border-box; display: grid; grid-template-columns: 300px 30px 480px 30px 1fr; align-items: center; padding: 0 28px; }
+.scene-subsidy .sb-head { grid-template-columns: 330px 510px 1fr; font-size: 14px; font-weight: 800; color: var(--mute); letter-spacing: .1em; }
+.scene-subsidy .sb-row i { font-style: normal; color: var(--mute); font-size: 22px; }
+.scene-subsidy .sb-row.card { padding: 0 28px; }
+.scene-subsidy .card.sb-row .c1 { font-size: 23px; font-weight: 800; line-height: 1.35; }
+.scene-subsidy .card.sb-row .c2, .scene-subsidy .card.sb-row .c3 { font-size: 20px; font-weight: 700; line-height: 1.5; }
+.scene-subsidy .card.sb-row small { font-size: 15px; font-weight: 500; color: var(--mute); }
+.scene-subsidy .sb-guard { padding-left: 16px; border-left: 3px solid var(--y); font-size: 19px; color: #d6d6dc; }
+.scene-subsidy .sb-last { text-align: center; font-size: 28px; font-weight: 800; }
