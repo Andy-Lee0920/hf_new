@@ -1,0 +1,25 @@
+/* 22장 · HF 자체 전략 두 가지 */
+.scene-selfguard .sg-lead { font-size: 20px; color: #d6d6dc; }
+.scene-selfguard .sg-lead b, .scene-selfguard .sg-why b, .scene-selfguard .sg-row b, .scene-selfguard .sg-last b { color: var(--y); font-weight: 800; }
+.scene-selfguard .sg-panel { border: 1.5px solid rgba(255, 210, 30, .55); }
+.scene-selfguard .sg-panel .n { font-size: 15px; font-weight: 800; color: var(--y); letter-spacing: .06em; }
+.scene-selfguard .sg-panel .t { margin-top: 4px; font-size: 27px; font-weight: 800; }
+.scene-selfguard .sg-layer, .scene-selfguard .sg-row { box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-radius: 12px; }
+.scene-selfguard .sg-layer.hf { border: 1.5px solid var(--y); background: rgba(255, 210, 30, .07); }
+.scene-selfguard .sg-layer.nv { border: 1.5px solid var(--g); background: rgba(118, 185, 0, .08); }
+.scene-selfguard .sg-layer .ln { flex: 1; display: flex; flex-direction: column; }
+.scene-selfguard .sg-layer .ln b { font-size: 21px; font-weight: 800; }
+.scene-selfguard .sg-layer .ln span { margin-top: 2px; font-size: 16px; color: var(--mute); }
+.scene-selfguard .sg-layer .lt { padding: 6px 12px; border-radius: 8px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+.scene-selfguard .sg-layer.hf .lt { color: var(--y); background: rgba(255, 210, 30, .12); }
+.scene-selfguard .sg-layer.nv .lt { color: var(--g); background: rgba(118, 185, 0, .14); }
+.scene-selfguard .sg-cut { background: repeating-linear-gradient(90deg, #8E8E96 0 8px, transparent 8px 14px); transform-origin: 0 50%; }
+.scene-selfguard .sg-why, .scene-selfguard .sg-guard { font-size: 18px; line-height: 1.5; color: #d6d6dc; }
+.scene-selfguard .sg-guard { padding-left: 14px; border-left: 3px solid var(--y); }
+.scene-selfguard .sg-lens { position: absolute; right: auto; bottom: auto; width: max-content; }
+.scene-selfguard .sg-row { border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.scene-selfguard .sg-row .who { width: 132px; font-size: 20px; font-weight: 800; }
+.scene-selfguard .sg-row i { font-style: normal; color: var(--mute); font-size: 20px; }
+.scene-selfguard .sg-row .what { flex: 1; display: flex; flex-direction: column; font-size: 19px; font-weight: 700; }
+.scene-selfguard .sg-row .what small { margin-top: 2px; font-size: 15px; font-weight: 500; color: var(--mute); }
+.scene-selfguard .sg-last { text-align: center; font-size: 27px; font-weight: 800; }
